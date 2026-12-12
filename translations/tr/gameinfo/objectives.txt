@@ -1,0 +1,266 @@
+M00_Shell
+
+
+########## Level 1 - Sri Lanka ################
+
+M01_SriLanka_01
+ENTRANCE: Kayıp Şehrin girişini bul.
+
+M01_SriLanka_02
+RUINS: Su basmış yıkıntılardan geçmenin bir yolunu bul.
+
+M01_SriLanka_03
+DEMOLISH: Kapıyı yıkmak için bir Yıkım Patlayıcısı bul.
+GATE: Timsah Kapısını kırıp geç.
+
+M01_SriLanka_04
+CANYON: Nehir Kanyonunun kenarına ulaş.
+
+M01_SriLanka_05
+ENTRANCE: Nehir Tanrıçasının mağarasının girişini bul.
+
+M01_SriLanka_06
+UNLOCK: Kouru Watu Tapınağının kilidini aç.
+
+M01_SriLanka_07
+SANCTUM: Tapınağın iç kutsal odasına girmenin yolunu bul.
+
+M01_SriLanka_08
+GUARDIANS: Sessiz muhafızların Sınavından sağ çık.
+LAKE: Kutsal göle ulaş.
+                                                   
+M01_SriLanka_09
+IDOL: Kouru Watu Putuyla birlikte canını kurtar!
+
+############ Introduction ##########
+
+M02_Prague_00
+
+
+########## Level 2 - Prague ################
+
+M02_Prague_01
+ENTER: Kale arazisine gizlice girmenin bir yolunu bul.
+
+M02_Prague_02
+DUNGEON: Zindandan geçip kale avlusuna çık.
+
+M02_Prague_03
+MAINKEEP: Kalenin ana burcuna girmenin yolunu bul.
+
+M02_Prague_04
+LIBRARY: Kale kütüphanesine ulaş.
+KEY: Kütüphane kapısının anahtarını bul.
+
+M02_Prague_05
+GETMAP: Kalenin haritasını bul.
+ALCHEMIST: Simyacının Laboratuvarına in.
+BOOKCASE: Sahte kitaplığı açacak bir eşya bul.  
+
+M02_Prague_06
+KEYS: Simyacının Laboratuvarına geçit açacak 4 anahtar eşyanın ilkini bul. 
+SOLVE: Astroloji Saati Bulmacasının 1. aşamasını çöz. 
+LAB: Simyacının Laboratuvarına doğru ilerle.
+
+M02_Prague_07
+SWORD: Kırık Kılıcı bul.
+CLOCK: Astroloji Saatine geri dön.
+
+M02_Prague_08
+SOLVE: Astroloji Saati Bulmacasının 2. aşamasını çöz.
+
+M02_Prague_09
+VEGA: Vega'nın Manifestosunu bul.
+CLOCK: Astroloji Saatine geri dön.
+
+M02_Prague_10
+PUZZLE: Astroloji Saati Bulmacasının 3. aşamasını çöz.
+
+M02_Prague_11
+SOUL: Ruh Kristalini bul.
+CLOCK: Astroloji Saatine geri dön.
+
+M02_Prague_12
+CLOCK: Astroloji Saati Bulmacasının 4. aşamasını çöz.
+
+M02_Prague_13
+MIRROR: Düşler Aynasının ikinci parçasını ele geçir.
+
+
+
+############ Level 3 - Istanbul #######################
+
+M03_Istanbul_01
+ESCAPE: Hücreden kaç ve teçhizatını geri al. 
+MOSQUE: Yıkık Camiye girmenin yolunu bul.
+
+M03_Istanbul_02
+EXPLORE: Naziler caminin altında bir şey kazıyor. Aşağı in ve ne olduğunu öğren.
+
+M03_Istanbul_03
+EXPLORE: Vince ulaş ve onunla çukura in.
+
+M03_Istanbul_04
+MAP: Batık şehrin haritasını bul.
+ENTER: Belisarius'un sarayına bir giriş aç.
+
+M03_Istanbul_05
+POSEIDON: Poseidon tapınağına ulaş.
+KRAKENCOIN: Kraken Sikkesini bul.
+SEAHORSECOIN: Denizatı Sikkesini bul.
+TRIDENTCOIN: Üç Dişli Mızrak Sikkesini bul.
+WINECOIN: Şarap Sikkesini bul.
+TEMPLE: Tapınak Kapısını aç.
+
+M03_Istanbul_06
+CHAMBER: Kraken'in odasını bul.
+
+M03_Istanbul_07
+KRAKEN: Kraken'i yen.
+MIRROR: Düşler aynasının üçüncü parçasını ele geçir.
+
+
+############ Level 4 - Hong Kong #######################
+
+M04_HongKong_01
+RESCUE: Mei Ying'i kurtar!
+
+M04_HongKong_02
+RESCUE: Mei Ying'i kurtar!
+
+M04_HongKong_03
+RESCUE: Mei Ying'i kurtar!
+
+M04_HongKong_04
+RESCUE: Mei Ying'i kurtar!
+
+M04_HongKong_05
+
+
+############ Level 5 - Sub Base ######################
+
+M05_SUBBASE_00
+
+
+M05_SUBBASE_01
+DEMO: Bir yıkım patlayıcısı bul ve lagün duvarında bir delik aç.
+SEARCH: Kadim yıkıntıların arasından bir yol bul.
+
+M05_SUBBASE_02
+ENTRANCE: Uçurumun tepesindeki denizaltı üssü girişine ulaş.	
+CRANE: Vince ulaş ve onunla Indy'yi yukarı kaldır.
+
+M05_SUBBASE_03
+SNEAK:  Mümkün olduğunca nöbetçilere görünmeden denizaltı üssünün dış kısmına sız.
+
+M05_SUBBASE_04
+
+
+M05_SUBBASE_05
+SNEAK: Denizaltı sığınaklarına girmenin yolunu bul.
+
+M05_SUBBASE_06
+EXPLORE: Teleferik İstasyonuna ulaş.
+DISGUISE: Bir Kılık ve Giriş Belgeleri bul.
+BLUFF:  Blöf yaparak Güvenlik Noktasından geç.
+
+  
+
+
+############ Level 6 - Gondola ######################
+
+M06_Gondola_01
+SNEAK: Hava kanallarına sız ve teleferik sistemine ulaş.
+
+M06_Gondola_02
+GENERATE: Jeneratör odasını bul ve elektriği teleferik sistemine ver.
+ESCAPE: Teleferiğe geri dön ve yola çık!     
+
+M06_Gondola_03
+FIGHT: Ana teleferik üssüne ulaşana kadar hayatta kal.
+
+M06_Gondola_04
+FIGHT: Üssün öbür ucundaki teleferik istasyonuna ulaş.
+
+M06_Gondola_05
+GONDOLA: İstasyona başka bir teleferik çağır.
+FINAL:  Teleferiğe bin ve Kara Ejderha Kalesine doğru yola çık.
+
+
+
+############ Level 7 - Fortress ######################
+
+M07_Fortress_01
+INFILTRATE:  Kara Ejderha Kalesine gizlice girmenin bir yolunu bul.
+
+
+M07_Fortress_02
+ASCEND: Pagodanın dibine ulaş ve tepesine tırmanmaya başla.
+
+
+M07_Fortress_03
+ASCEND: Mei Ying'in tutulduğu odaya tırman.  
+
+
+M07_Fortress_04
+BATTLE: Feng İkizlerini yen ve Mei Ying'i kurtar.
+
+
+
+
+############ Level 8 - Evil Temple ######################
+
+M08_EvilTemple_01
+DESCENT: Dağın derinliklerine ölümcül inişten sağ çık.
+
+M08_EvilTemple_02
+EXPLORE: Kong Tien Tapınağını keşfet.
+PUZZLE: I Ching bulmacasını çöz ve sırlarını aç.
+
+M08_EvilTemple_03
+PUZZLE: I Ching bulmacasını tamamla.
+PACHENG: Pa Cheng'i ele geçir ve Kong Tien tapınağına gir.
+
+M08_EvilTemple_04
+ORBS: Mei Ying'i iblisin denetiminden kurtarmak için 3 Ejderha Küresini yok et.
+
+
+############ Level 9 - Tomb ######################
+
+M09_Tomb_01
+EXPLORE: Dış kutsal alanın ölümcül sınavlarından sağ çık.
+ADVANCE: Mezarın kalbine bir geçit aç.
+
+M09_Tomb_02
+EXPLORE: Görünmezlerin sınavından sağ çık.
+PROTECT: Mei Ying'i koru.
+
+M09_Tomb_03
+EXPLORE: Ruh Çanlarının bilmecesini çöz.
+EXPLORE: Pişmiş Toprak Labirentine girmenin yolunu bul.
+
+M09_Tomb_04
+SURVIVE: Von Beck'in Gazabından sağ çık.
+PORTAL: Yeraltı Dünyasına açılan bir geçit bul.
+
+
+############ Level 10 - Dead City ######################
+
+M10_DeadCity_01
+PAGODA: İmparatorun Mahzenine ulaşmak için Düşler Duvarını aş.
+
+M10_DeadCity_02
+PEARL: Ejderhanın Kalbini ele geçir.
+ESCAPE: Hazineyle birlikte canını kurtar.
+
+M10_DeadCity_03
+CHARGE: Kai'nin kalkanını delmek için Pa Cheng'i gizemli enerjiyle doldur. 
+ALTARS: Mareşal Kai'yi yen ve İlk İmparatorun Mezarından kaç.
+PEARL: Ejderhanın Kalbini Kai'den al.
+
+########## EPILOGUE ###################
+
+M10_DeadCity_04
+
+
+########## END - Final Credits ################################

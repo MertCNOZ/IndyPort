@@ -1,0 +1,134 @@
+#
+# The \ characters should be used to get binding-correct controls indicated in
+# the tips.  To do this, the \ characters for COMMMANDS should be used, NOT for BUTTONS.
+# The commands are as follows:
+#
+#    \l - Look/camera (Left Trigger on XBOX)
+#    \s - Stalk/Block (Right Trigger on XBOX)
+#    \j - Jump (B Button / Red on XBOX)
+#    \k - Right Punch (A Button / Green on XBOX)
+#    \p - Left Punch (X Button / Blue on XBOX)
+#    \u - Use / Action (Y Button / Yellow on XBOX)
+#    \[ - Left Thumbstick (Move Indy)
+#    \] - Right Thumbstick (Move Camera)
+#    \w - White Button
+#    \n - Black Button
+#    \1 thru 9 - Directional arrows per numpad
+#    \+ - Directional Pad (Inventory)
+#
+# Turkish translation (IndyPort): the text after each [key]; the keys and the \ codes stay as they are.
+#
+#-----------------------------------------------------------------------------
+# Used in M01_SriLanka_1
+[MoveIndy] Indy'yi yürütmek istediğiniz yöne \[ Çubuğunu itin.
+[CameraContols] \] Çubuğunu hareket ettirerek kamerayı yönetebilirsiniz.
+[CameraReset] Kamerayı Indy'nin arkasına almak için \l Tetiğine bir kez basın.
+[ClimbingHint] Indy'nin engellerin üstüne tırmanması için engellere doğru yürüyün.
+[FirstJump] Indy'nin zıplayıp çıkıntıya tutunması için \j ve İleri'ye basın.
+[FirstForwardJump] Indy'nin koşarak zıplaması için ileri koşun ve \j tuşuna basın.
+[LedgePullUp] Indy'nin kendini çıkıntıya çekmesi için İleri'ye basın.
+[FountainHint1] Indy'nin matarasını çeşmeden doldurmak için \u tuşunu basılı tutun.
+[FountainHint2] Sağlığınız azaldığında Matarayı seçin ve Indy'nin sağlığını yenilemek için \k tuşunu basılı tutun.
+[VineDoorHint] Sık sarmaşıkları kesip geçmek için palayı kullanın.
+[VineDoorHint2] Indy'ye palayı kullandırmak için \p ya da \k tuşlarına basın.
+[SecretAreas1] Gizli bölgelere göz kulak olun.
+[SecretAreas2] İşe yarar eşyalar ve eserler için bu bölgelerin etrafına bakının.
+[InventoryHint1] Indy'nin envanterini açmak için \+ Yön Tuşlarını kullanın.
+[InventoryHint2] Eşya seçmek için Yukarı'ya basın. Envanteri kapatmak için Aşağı'ya basın.
+[PickUpHint] Yakındaki nesneleri almak için \u tuşuna basın.
+[WhipSwing1] Kırbacı seçin, sonra Timsah Başından sallanmak için \k tuşunu basılı tutun.
+[WhipSwing2] Sallanmak için \[ Çubuğunu Yukarı ve Aşağı itin. Bırakmak için \k tuşunu bırakın.
+[ActionIcons1] Ekranın sağ üst köşesindeki simgeler, Indy'nin bir şeyle nasıl etkileşebileceğine dair ipucu verir.
+[EndLevel] Bu sarmaşıkları kesip içeri girmek bu bölümü bitirir.
+[LedgeDown] Bir çıkıntıdan güvenle inmek için \s Tetiğini basılı tutarak kenardan yürüyün.
+[FallingDamage] Indy çok yüksekten düşerse yaralanır. Hemen ilerideki alana zıplamayı deneyin.
+[Artifacts] Bu heykel gibi eserler oyunun her yerinde gizlidir.
+
+# Used in M01_SriLanka_2
+[AttackNPCs1] \p ya da \k tuşlarına basarak yumruk atın. Kombo yapmak için bu tuşlara art arda basın.
+[BlockingNPCs1] Hedef almak ya da düşman saldırılarını savuşturmak için \s Tetiğini basılı tutun.
+[PickUpShovel] Bu Kürek silah olarak kullanılabilir. Almak için \u tuşuna basın.
+[BreakBoxes] Indy yakındaki sandıkları kırarsa işe yarar bir şey bulabilir.
+[UseBottlesChairs1] Indy pek çok nesneyi silah olarak kullanabilir. Bir şişe ya da sandalye bulmayı deneyin.
+[UseBottlesChairs2] Bu nesneyle \p ya da \k tuşlarıyla saldırın.
+[JumpWhipSwing] Indy zıplayıp kırbacıyla daha yüksekteki hedeflerden sallanabilir.
+[WallHug1] Indy dar yerlerden duvara yaslanarak geçebilir. Bir duvara doğru yürüyün ve \u tuşuna basın.
+[WallHug2] Çıkıntı boyunca yan yan ilerlemek için \[ Çubuğunu Sola ya da Sağa itin.
+[WallHug3] Duvardan ayrılmak için \u tuşuna basın.
+[SwingKick] Kırbaçla sallanıp kırık sütuna tekme atın.
+[UseButtons] Kolları ve şalterleri çalıştırmak için \u tuşuna basın.
+[SwimmingHint1] Indy'nin suyun altına dalması için \[ Çubuğunu Yukarı itip \j tuşuna basın.
+[SwimmingHint2] Indy'nin ileri yüzmesi için \j tuşuna basın. Havanızı gözden kaçırmayın.
+[SeeRope] Indy'nin sağındaki sarmaşığı görüyor musunuz? Tutunmak için ona doğru koşup zıplayın.
+[RopeHint1] Sallanmak için \[ Çubuğunu Yukarı ve Aşağı, dönmek için Sola ya da Sağa itin. Bırakmak için \j tuşuna basın.
+[VineWallClimb] Sarmaşıklarla kaplı duvarlara tırmanmak için onlara doğru yürüyün.
+[WallHugShooting] Duvara yaslanmışken silah kullanmak için bir köşede \l ya da \s Tetiğini basılı tutun.
+
+# Used in M01_SriLanka_3
+[UseToBringOutWhip] Indy'nin Kırbacı gibi bir Eylem Simgesi yandığında, eşyayı hemen seçmek için \u tuşuna basın.
+[WhipDisarmHint] Düşmanların silahını elinden düşürmek için kırbacı seçin ve \k tuşunu basılı tutun.
+[ShimmyHint1] Zıplayıp ilerideki ince çıkıntıya tutunun.
+[ShimmyHint2] \[ Çubuğunu Sola ya da Sağa iterek yan yan ilerleyin. Bırakıp atlamak için \j tuşuna basın.
+[GrabNPCs] Elinizde bir şey yokken \p ve \k tuşlarına birlikte basarak düşmanı yakalayın. Saldırmak için \p ya da \k tuşuna basın.
+[DemolitionHint1] Bu duvar bir patlayıcıyla yıkılabilir.
+[DemolitionHint2] Patlayıcılar karada ya da suda ağır hasarlı duvarları yıkabilir.
+[DemolitionHint3] Patlayıcıyı seçin, hasarlı duvarın yanında durun ve \u tuşuna basın.
+[DemolitionHint4] Siper alın!! Patlama Indy'yi ağır yaralayabilir.
+
+# Used in M01_SriLanka_4
+[SommersaultHint] Okların altından yuvarlanmak için ileri koşun ve \l Tetiğine basın.
+[WallHugShootingHint1] Indy elinde silah varken de duvara yaslanabilir.
+[WallHugShootingHint2] Köşeden çıkmak için \l ya da \s Tetiğini basılı tutun.
+[DoubleWhip1] Indy kırbaçla art arda sallanabilir.
+[DoubleWhip2] Timsah başlarından birbiri ardına kırbaçla sallanın.
+
+
+# Used in M01_SriLanka_5
+[AdventureModeHint1] Macera Modu: Farklı yönlere sıçramak için \[ Çubuğunu itin. Yuvarlanmak için \l Tetiğine basın.
+[CrossingBridge] Bu köprü eski görünüyor. Geçerken acele etmeyin.
+[GatorWarning] Bu sularda kaynaşan Timsahlara dikkat! Kuru bir yer bulsanız iyi olur.
+[ThrownSkulls] Fırlatılan kafatasları tuzakları tetikleyebilir ve düşmanların dikkatini dağıtabilir.
+[ThrowItems] Indy'nin kafatasını ne kadar uzağa atacağını ayarlamak için \k tuşunu basılı tutun. Atmak için \k tuşunu bırakın.
+[LockedDoorLever] Yakında bu kapıyı açan bir şalter ya da kol olmalı.
+
+# Used in M01_SriLanka_7
+[ClimbRope] İpe tırmanmak için \] Çubuğunu Yukarı ve Aşağı itin.
+[LookAround] Birinci Şahısta etrafa bakmak ya da nişan almak için \l Tetiğini basılı tutun.
+[OneShotHeadKill] Düşmanlar Indy'yi fark etmemişken başlarına ateş etmek onları anında öldürür.
+
+
+# Used in M01_SriLanka_8
+[SilentGuardian1] Sessiz Muhafızlar sese karşı hassastır.
+[SilentGuardian2] Bu Sessiz Muhafızların yanından gizlice geçin.
+[SilentGuardian3] Dikkat edin, Indy çimenin üstünde yürürken ses çıkarmaz.
+[ThrowSkullsGuardians] Indy Muhafızların dikkatini dağıtmak için Kafatası gibi şeyler fırlatabilir.
+
+
+# Used in M03_Istanbul_7
+[Kraken] Kraken'in belirli yerlerini hedef almak için \l tuşunu basılı tutarak birinci şahıs moduna geçin.
+
+# Used in M04_HongKong_3
+[GotPlate] Bir Eser buldunuz!
+
+# Used in M06_Gondola_5
+[ShootPlanes] Havalanan uçakları düşürmek için sabit makineli tüfeği kullanın.
+
+# Used in M01_SriLanka_2_Demo
+[FountainHint1Demo] Indy'nin Matarasını çeşmeden doldurmak için \u tuşunu basılı tutun.
+[FountainHint2Demo] Sağlığınız azaldığında Matarayı seçin ve Indy'nin sağlığını yenilemek için \k tuşunu basılı tutun.
+[FirstJumpDemo] Indy'nin zıplayıp yukarıdaki çıkıntıya tutunması için \j ve İleri'ye basın. Tırmanmak için İleri'ye basın.
+[InventoryHintDemo] Indy'nin envanterini açmak için \+ Yön Tuşlarını kullanın. Eşya seçmek için Yukarı'ya basın.
+[InventoryHintDemo2] Indy'nin seçili eşyasını kaldırmak ya da çıkarmak için \n Tuşuna basın.
+[CutThroughVines] Pala elinizdeyken sarmaşıkları kesmek için \p ya da \k tuşlarına basın.
+
+
+# Used for ITip Test Map
+[AllTest] \l \j \k \p \s \u \[ \] \w \n \+
+
+
+# Instructions for using all 1st person puzzle interfaces
+[Crane] Vinci \[ Çubuğuyla oynatın. \k nesneleri alır, \p görünümü değiştirir. Çıkmak için \u.
+[Bagua] Halkaları seçip döndürmek için \[ Çubuğu. \p kamera açısı. \u Çıkış.
+[Clock] Akrep ve yelkovanı seçip döndürmek için \[ Çubuğu. \p kamera açısı. \u Çıkış.
+[Bells] Çanları değiştirmek için \[ Çubuğu. \k çanı çalar. \u Çıkış.
+[Braziers] Bu bulmacayı çözmeden önce bütün büyülü mangalları yakmalısınız.

@@ -1,0 +1,96 @@
+# Format is as follows:
+# EXEC <SpawnIndex> <PlayerMeshIndex> "MissionName" "Objectives" Mapname "Parameters"
+
+
+
+SHELL 0 0 "Shell map" 			"" M00_Shell 		""
+
+
+EXEC 0 0 "Kayıp Şehrin Kapıları" 		"" M01_SriLanka_01 	"LoadInventory:0 ResetHealth:1 precachemusic:Sound\Music\Cin_Music_SFX\m01_1.wma"
+EXEC 0 0 "Avcıların Kampı" 		"" M01_SriLanka_02 	"LoadInventory:1"
+EXEC 0 0 "Kadimlerin Yolları" 		"" M01_SriLanka_03 	"LoadInventory:1"
+EXEC 0 0 "Unutulmuş Kralların Sarayı"	"" M01_SriLanka_04 	"LoadInventory:1"
+EXEC 0 0 "Dişler Nehri"	 		"" M01_SriLanka_05 	"LoadInventory:1"
+EXEC 0 0 "Nehir Tanrıçasının Tapınağı"	"" M01_SriLanka_06 	"LoadInventory:1"
+EXEC 0 0 "Kutsal Mağaralara" 		"" M01_SriLanka_07 	"LoadInventory:1"
+EXEC 0 0 "Sessiz Muhafızlar"    		"" M01_SriLanka_08 	"LoadInventory:1"
+EXEC 0 0 "Kouru Watu Putu"		"" M01_SriLanka_09 	"LoadInventory:1 precachemusic:Sound\Music\Cin_Music_SFX\m01_5.wma"
+
+
+EXEC 0 4 "Giriş" 			"" M02_Prague_00 		"LoadInventory:0 ResetHealth:1 precachemusic:Sound\Music\Cin_Music_SFX\Intro.wma"
+
+
+EXEC 0 1 "Kale Kapıları"			"" M02_Prague_01 		"LoadInventory:0"
+EXEC 0 1 "Zindan" 			"" M02_Prague_02 		"LoadInventory:1"
+EXEC 0 1 "Avlu"			"" M02_Prague_03 		"LoadInventory:1"
+EXEC 0 1 "Büyük Salon"			"" M02_Prague_04 		"LoadInventory:1"
+EXEC 0 1 "Kütüphane" 			"" M02_Prague_05		"LoadInventory:1"
+EXEC 1 1 "Müneccimin Saati" 		"" M02_Prague_06		"LoadInventory:1"
+EXEC 0 1 "Cephanelik" 			"" M02_Prague_07		"LoadInventory:1 precachemusic:Sound\Music\Cin_Music_SFX\m02_3.wma"
+EXEC 2 1 "Müneccimin Saati: 2. Kısım"	"" M02_Prague_08 		"LoadInventory:1"
+EXEC 0 1 "Gözlemevi" 			"" M02_Prague_09		"LoadInventory:1"
+EXEC 3 1 "Müneccimin Saati: 3. Kısım"	"" M02_Prague_10		"LoadInventory:1"
+EXEC 0 1 "Vega'nın Kulesi" 			"" M02_Prague_11		"LoadInventory:1"
+EXEC 4 1 "Müneccimin Saati: 4. Kısım" 	"" M02_Prague_12		"LoadInventory:1"
+EXEC 0 1 "Laboratuvar" 			"" M02_Prague_13		"LoadInventory:1 precachemusic:Sound\Music\Cin_Music_SFX\m02_5.wma"
+
+
+EXEC 0 0 "İstanbul'dan Kaçış" 			"" M03_Istanbul_01 		"LoadInventory:0 ResetHealth:1 precachemusic:Sound\Music\Cin_Music_SFX\m03_1.wma"
+EXEC 0 0 "Caminin Sırrı: 1. Kısım"	"" M03_Istanbul_02	 	"LoadInventory:1"
+EXEC 0 0 "Caminin Sırrı: 2. Kısım"	"" M03_Istanbul_03 		"LoadInventory:1"
+EXEC 0 0 "Batık Saray" 		"" M03_Istanbul_04 		"LoadInventory:1"
+EXEC 0 0 "Neptün'ün Kapıları" 		"" M03_Istanbul_05 		"LoadInventory:1"
+EXEC 0 0 "Deniz Kralının Düşüşü" 		"" M03_Istanbul_06 		"LoadInventory:1"
+EXEC 0 0 "Kraken'in İni" 		"" M03_Istanbul_07 		"LoadInventory:1 precachemusic:Sound\Music\Cin_Music_SFX\m03_4.wma"
+
+
+EXEC 0 3 "Altın Lotus Sineması" 	"" M04_HongKong_00	"LoadInventory:0 ResetHealth:1"
+EXEC 0 3 "Altın Lotus" 		"" M04_HongKong_01	"LoadInventory:0 ResetHealth:1"
+EXEC 0 3 "Altın Lotus: 2. Kısım" 		"" M04_HongKong_02	"LoadInventory:1"
+EXEC 0 3 "Hong Kong Sokakları" 		"" M04_HongKong_03	"LoadInventory:0 ResetHealth:1 precachemusic:Sound\Music\Cin_Music_SFX\m04_2.wma"
+EXEC 0 3 "Hong Kong Sokakları: 2. Kısım"   	"" M04_HongKong_04	"LoadInventory:0 ResetHealth:1"
+EXEC 0 3 "Hong Kong Sokakları: Son"   	"" M04_HongKong_05 	"LoadInventory:0 precachemusic:Sound\Music\Cin_Music_SFX\m04_6.wma"
+
+
+EXEC 0 1 "Yeşim Rüzgâr"			"" M05_SUBBASE_00 	"LoadInventory:0 ResetHealth:1 precachemusic:Sound\Music\Cin_Music_SFX\m05_1.wma"
+EXEC 0 1 "Peng Lai Lagününün Sırrı: 1. Kısım"	"" M05_SUBBASE_01 	"LoadInventory:0 ResetHealth:1"
+EXEC 0 1 "Peng Lai Lagününün Sırrı: 2. Kısım"	"" M05_SUBBASE_02 	"LoadInventory:1"
+EXEC 0 1 "Demir Haç"			"" M05_SUBBASE_03	"LoadInventory:1"
+EXEC 0 1 "Buluşma" 			"" M05_SUBBASE_04	"LoadInventory:1 precachemusic:Sound\Music\Cin_Music_SFX\m05_28.wma"
+EXEC 0 1 "Denizaltı Üssü: 1. Kısım"		"" M05_SUBBASE_05	"LoadInventory:1"
+EXEC 0 5 "Denizaltı Üssü: 2. Kısım"		"" M05_SUBBASE_06	"LoadInventory:1"
+
+
+EXEC 0 2 "Peng Lai'ye Giden Yüksek Yol" 	"" M06_Gondola_01	"LoadInventory:1"
+EXEC 0 2 "Sızma"			"" M06_Gondola_02 	"LoadInventory:1"
+EXEC 0 0 "600 Metrede Dehşet" 		"" M06_Gondola_03 	"LoadInventory:1"
+EXEC 0 0 "Hava Üssü" 			"" M06_Gondola_04 	"LoadInventory:1"
+EXEC 0 0 "Maceraya Tırmanış" 		"" M06_Gondola_05 	"LoadInventory:1"
+
+
+EXEC 0 0 "Kara Ejderha Kalesi"		"" M07_Fortress_01 	"LoadInventory:0 ResetHealth:1"
+EXEC 0 0 "Savaş Çağrısı"			"" M07_Fortress_02 	"LoadInventory:1"
+EXEC 0 0 "Fırtınalar Kulesi"		"" M07_Fortress_03 	"LoadInventory:1"
+EXEC 0 0 "Kurtarma"			"" M07_Fortress_04 	"LoadInventory:1 precachemusic:Sound\Music\Cin_Music_SFX\m07_2.wma"
+
+
+EXEC 0 0 "Karanlığa İniş"		"" M08_EvilTemple_01 	"LoadInventory:1"
+EXEC 0 0 "Yeraltı Mezarları"			"" M08_EvilTemple_02 	"LoadInventory:1"
+EXEC 0 0 "Ejderhanın Pençesi" 		"" M08_EvilTemple_03	"LoadInventory:1"
+EXEC 0 0 "Kong Tien'in Gölgesi"		"" M08_EvilTemple_04	"LoadInventory:1 ResetHealth:1"
+
+
+EXEC 0 1 "Peng Lai'de Kurtarma"		"" M09_Tomb_00 		"LoadInventory:0 ResetHealth:1 precachemusic:Sound\Music\Cin_Music_SFX\m07_5.wma;Sound\Music\Cin_Music_SFX\m07_7.wma"
+EXEC 0 1 "İlk İmparatorun Mezarı"		"" M09_Tomb_01 		"LoadInventory:0 ResetHealth:1 precachemusic:Sound\Music\Cin_Music_SFX\m09_01.wma"
+EXEC 0 1 "Görünmez Tehlike Yolu"		"" M09_Tomb_02 		"LoadInventory:1 precachemusic:Sound\Music\Cin_Music_SFX\m09_4.wma"
+EXEC 0 1 "Ölülerin Çanları" 		"" M09_Tomb_03 		"LoadInventory:1"
+EXEC 0 1 "Von Beck'in İntikamı" 		"" M09_Tomb_04 		"LoadInventory:1 precachemusic:Sound\Music\Cin_Music_SFX\m10_01.wma;Sound\Music\Cin_Music_SFX\M09_05.wma"
+
+EXEC 0 1 "Yeraltı Dünyasının Sütunları"	"" M10_DeadCity_01 	"LoadInventory:1"
+EXEC 0 1 "Ejderhanın Kalbi"		"" M10_DeadCity_02 	"LoadInventory:1 precachemusic:Sound\Music\Cin_Music_SFX\m10_2.wma;Sound\Music\Cin_Music_SFX\m10_4.wma"
+EXEC 0 1 "Kara İmparatorun Yükselişi"		"" M10_DeadCity_03 	"LoadInventory:1 precachemusic:Sound\Music\Cin_Music_SFX\m10_5.wma;Sound\Music\Cin_Music_SFX\m10_6.wma;Sound\Music\Cin_Music_SFX\m10_7.wma"
+
+EXEC 0 3 "Son Söz" 			"" M10_DeadCity_04	"LoadInventory:0 precachemusic:Sound\Music\Cin_Music_SFX\m11_ep.wma"
+
+
+SHELL 0 0 "Shell map" 			"" M00_Shell ""

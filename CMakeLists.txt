@@ -55,6 +55,9 @@ endif()
 # the built-in texture packs (our own images, no game art) beside the game: textures\packs\<name>
 add_custom_target(texture_packs ALL
     COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_CURRENT_SOURCE_DIR}/packs ${CMAKE_BINARY_DIR}/textures/packs)
+# translations of the game's text (src/common/translation.cpp): translations\<language> beside the game
+add_custom_target(translations ALL
+    COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_CURRENT_SOURCE_DIR}/translations ${CMAKE_BINARY_DIR}/translations)
 
 # the launcher, IndyPort.exe: Dear ImGui on Win32 and Direct3D 11, beside the game's exe
 add_executable(IndyLauncher WIN32

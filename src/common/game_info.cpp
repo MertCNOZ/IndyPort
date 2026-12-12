@@ -41,6 +41,8 @@ bool MenuPad(int port, input::Pad& pad);  // menu.cpp
 bool MenuMessage(uint32_t msg, uintptr_t wp);
 void MenuFonts(void* hwnd);
 void MenuDraw();
+extern std::string g_translation;  // translation.cpp
+std::string Overlay(const std::string& host);
 
 // the settings file's extra keys: the gamepad mapping, and the modern button icons on unless the file says otherwise
 void Load(const void* table) {
@@ -48,6 +50,10 @@ void Load(const void* table) {
     SetLanguage((*static_cast<const toml::table*>(table))["language"].value_or(std::string("auto")));
     LoadPadMap(table);
     LoadKeys(table);
+    // a translation of the game's text: "tr" Turkish (translation.cpp)
+    g_translation = (*static_cast<const toml::table*>(table))["translation"].value_or(std::string());
+    if (g_translation != "tr") g_translation.clear();
+    if (!g_translation.empty()) app::Get().language = 1;  // it replaces the English text
     if (!static_cast<const toml::table*>(table)->contains("texture_packs")) app::Get().texture_packs = "modern_buttons";
 }
 
@@ -139,4 +145,5 @@ const app::GameInfo app::kGame = {
 #else
     .handovers = {{"4e93d98cf3a67b4865c61dcaf3833912a698ab5e", L"IndyET_EU"}},  // Europe
 #endif
+    .overlay = game::Overlay,  // the translation setting: the game's text files and font in the translation
 };

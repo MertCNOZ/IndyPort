@@ -478,6 +478,29 @@ draft can become `sdk/xdk/5120/layout.toml`; DSOUND and XPP match 4831.
   over Z:, so each language past English has its own folder: hdd/Z_EU_fr, _de, _es, _it. Checked: French menus and
   hints after a first start's install.
 
+## Turkish translation (2026-12-12)
+
+- Setting `translation` = "tr" (launcher Game page, "Türkçe", both releases; it sets game_language to English). The
+  game's text lives on Z: in plain files, [KEY]text lines in Windows-1252: gameinfo\strings\strings.str (menus,
+  items, 297), gameinfo\strings\gen_dialogue.str and m01-m10_dialogue.str (subtitles), gameinfo\tips.txt,
+  objectives.txt, missionlist.txt (chapter names), interfc\credits.txt. USA and Europe English files are the same
+  but for strings.str (Europe has two more lines) and credits' trailing spaces, so one translation serves both.
+- SDK: GameInfo::overlay(host) gives another host file for a file opened to read (NtOpenFile, NtCreateFile with
+  FILE_OPEN and no write access, NtQueryFullAttributesFile); never for writes, so the game's install still writes
+  its own files. src/common/translation.cpp: under hdd\Z or hdd\Z_EU, translations\tr\<path> (UTF-8 in the repo)
+  is encoded once into hdd\translation\1\tr\<Z folder>\<path> and read from there.
+- Font: interfc\indy.mbf has five sizes of BankGothic Lt BT ("BankGothic Lt BT\0", height i32, ..., at +20 width,
+  height, DXT5 size; data at +32; at data + size + 12 a table of 255 glyphs from character 1, 24 bytes: u0 v0 u1 v1
+  floats, three int16 metrics). Same textures in both releases (keys 32e55458f7625521, cbea35c4c8d7f69c,
+  63a2aab7d65f6005, 60a1460f61441655, 430238607f2021d7); white, only the alpha carries the glyphs. Latin-1 has
+  Ç Ö Ü ç ö ü; Ğ İ Ş ğ ş are made from the player's own file at run time: the breve from Ñ's tilde, the dot one of
+  Ï's / ï's, the cedilla Ç's / ç's, drawn over the boxes of characters 1-5 (never shown), the alpha of those blocks
+  encoded again, the glyphs of D0 F0 DD DE FE pointing there. The font's lowercase is small capitals, its i has no
+  dot: 0xFD (ı) takes that glyph and i gets a dotted one, so the files' keys ([MoveIndy], M01_SriLanka_01) keep
+  their 'i'. Checked offline (the patch built into a test program on both files, drawn back): only boxes 1-5 and
+  those seven glyphs change.
+- Not translated: the speech, and any text inside the movies.
+
 ## In-game settings menu (2026-11-22, issue #3)
 
 - src/common/menu.cpp: F1, or L3 and R3 together, opens a settings menu over the game (GameInfo::ui draws it

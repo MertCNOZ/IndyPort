@@ -388,6 +388,7 @@ struct Settings {
     bool fxaa = false;
     bool seam_fill = true;
     int game_language = 1;  // the console's language (XC_LANGUAGE) the game follows: 1 English, 3 German, 4 French, 5 Spanish, 6 Italian
+    std::string translation;  // a translation of the game's text over English: "" none, "tr" Turkish
     int rumble = 100;
     bool custom_textures = true;
     bool dump_textures = false;
@@ -434,6 +435,8 @@ Settings LoadSettings() {
         s.fxaa = t["fxaa"].value_or(false);
         s.seam_fill = t["seam_fill"].value_or(true);
         s.game_language = int(t["game_language"].value_or(int64_t(1)));
+        s.translation = t["translation"].value_or(std::string());
+        if (s.translation != "tr") s.translation.clear();
         s.rumble = std::clamp(int(t["rumble"].value_or(int64_t(100))), 0, 100);
         s.custom_textures = t["custom_textures"].value_or(true);
         s.dump_textures = t["dump_textures"].value_or(false);
@@ -502,6 +505,7 @@ void SaveSettings(const Settings& s) {
     t.insert_or_assign("fxaa", s.fxaa);
     t.insert_or_assign("seam_fill", s.seam_fill);
     t.insert_or_assign("game_language", int64_t(s.game_language));
+    t.insert_or_assign("translation", s.translation);
     t.insert_or_assign("rumble", int64_t(s.rumble));
     t.insert_or_assign("custom_textures", s.custom_textures);
     t.insert_or_assign("dump_textures", s.dump_textures);
@@ -1038,17 +1042,27 @@ void PageGame(Ui& ui) {
         }
         Desc("Without a choice the port looks for the game in an \"assets\" folder beside it.");
     }
-    if (ui.game.release == GameRelease::Europe) {
-        // the Europe disc has five languages; the game takes the console's
-        static const int kCodes[] = {1, 4, 3, 5, 6};
+    if (ui.game.release != GameRelease::Unknown) {
+        // the Europe disc has five languages, the game takes the console's; Turkish is a translation of the English
+        // text (either release), with English speech
+        bool eu = ui.game.release == GameRelease::Europe;
+        std::vector<int> codes = eu ? std::vector<int>{1, 4, 3, 5, 6, 0} : std::vector<int>{1, 0};
+        std::vector<std::string> names = {"English"};
+        if (eu) names.insert(names.end(), {"Fran\xc3\xa7" "ais", "Deutsch", "Espa\xc3\xb1" "ol", "Italiano"});
+        names.push_back("T\xc3\xbcrk\xc3\xa7" "e");
         int pick = 0;
-        for (int i = 0; i < 5; i++)
-            if (kCodes[i] == ui.s.game_language) pick = i;
+        for (size_t i = 0; i < codes.size(); i++)
+            if (ui.s.translation.empty() ? codes[i] == ui.s.game_language : codes[i] == 0) pick = int(i);
         Row("Game language");
-        if (Combo("##gamelang", &pick, {"English", "Fran\xc3\xa7" "ais", "Deutsch", "Espa\xc3\xb1" "ol", "Italiano"}))
-            ui.s.game_language = kCodes[pick];
-        Desc("The language of the game's text and speech (Europe release). The first start in a language installs its "
-             "files, which takes a minute.");
+        if (Combo("##gamelang", &pick, names)) {
+            ui.s.translation = codes[size_t(pick)] ? "" : "tr";
+            ui.s.game_language = codes[size_t(pick)] ? codes[size_t(pick)] : 1;
+        }
+        Desc(eu ? "The language of the game's text and speech (Europe release). The first start in a language installs "
+                  "its files, which takes a minute. Turkish is a translation of the text: menus, subtitles, tips and "
+                  "objectives in Turkish, the speech in English."
+                : "The language of the game's text. Turkish is a translation of the text: menus, subtitles, tips and "
+                  "objectives in Turkish, the speech in English.");
     }
 
     Heading("FOLDERS");

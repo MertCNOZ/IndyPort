@@ -50,6 +50,9 @@ Both Xbox releases run: the USA disc and the Europe (PAL) disc, *Indiana Jones a
 
 - **Five languages** on the Europe release: English, French, German, Spanish or Italian, chosen on the Game page.
   The first start in a language installs its files from the disc, which takes about a minute.
+- **Turkish** (Türkçe) on either release: a translation of all the game's text (menus, subtitles, tips, objectives,
+  chapter names, credits) with the English speech, chosen on the Game page. The font's missing letters (Ğ İ Ş ğ ş)
+  are made from your own game files when it starts.
 - **Saves are shared**: both releases use the same saves, so a game saved on one continues on the other.
 - The modern Xbox and keyboard and mouse button icons cover both releases, including the Europe release's French,
   Italian and Spanish trigger and stick icons.

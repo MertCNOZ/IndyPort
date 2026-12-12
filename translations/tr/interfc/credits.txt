@@ -1,0 +1,400 @@
+
+The Collective
+
+YÖNETİCİLER
+
+Yapım Başkan Yardımcısı
+Douglas Hare
+
+Kreatif Direktör, Başkan Yardımcısı
+Richard Hare
+
+Geliştirme Başkan Yardımcısı
+Gary Priest
+
+
+PROJE SORUMLULARI
+
+Baş Sanatçı
+Brian Horton
+
+Baş Programcı
+Robert Mobbs
+
+Baş Tasarımcı
+Brad Santos
+
+Baş Motor Programcısı
+Nathan Hunt
+
+Baş Araç Programcısı
+Jason King
+
+
+Yapımcı
+Rick Watters
+
+
+PROJE EKİBİ
+
+Teknoloji
+Kevin Christensen
+Patrick Cyr
+Paul Im
+Michel de Messieres
+Jun Zhang
+
+Ek Teknoloji
+Brett Cook
+Adam Croston
+Marc McCall
+
+Bölüm Tasarımı
+David Kelvin
+Nick Parde
+Trey Turner
+
+Ek Bölüm Tasarımı
+Tony Giovannini
+Trent Martinez
+Richard Starr
+
+Karakter Tasarımı/Betikleme
+Fred Corchero
+
+Ek Karakter Tasarımı/Betikleme
+DJAMES
+Dave Winstead
+
+Çevre Sanatı
+David Robert Donatucci
+
+Animasyon
+Paul Belmore
+Paul 'Grim' Lee
+David Nilsen
+
+Ek Animasyon
+Roberta Browne
+
+Modelleme
+Greg Baldwin
+Allen Kerry
+James Ma
+
+Hikâye Taslakları
+Hong Ly
+
+Ek Sanat
+Mark Bergo
+
+Motor Teknolojisi
+Rachid El Guerrab
+Mike Singleton
+Andi Smithers
+
+Ek Motor Teknolojisi
+Boris Batkin
+
+Ek Araç Teknolojisi
+Lee Cooper
+
+Ses Tasarımı
+Steven von Kampen
+
+BT Desteği
+Daniel Salzedo
+
+İnsan Kaynakları
+Kelly Krumplitsch
+
+İdari Destek
+Shelley Campion
+Susan Horton
+
+Yapım Asistanı
+Brian Zenns
+
+
+Nikitova LLC - Ara Sahneler, Modelleme
+Olya Nikitova
+Andrei Pozolotin
+Sergey Golubchuk, Lead
+Roman Dzuba
+Vyacheslav Kondrashov 
+Alexey Manita
+
+
+AtGames - Ara Sahneler, Modelleme
+Michael Gates, Lead
+Jackie Liu, Lead
+Mandy Cheng
+Merlin Cheng
+Andy Liu
+Shark Liu
+
+
+LucasArts Entertainment Company
+
+Yapımcı
+Jim Tso
+
+Yardımcı Yapımcı
+Nate Schaumberg
+
+Bölüm Tasarımı
+John Drake
+Quentin Westcott
+Matt McManus
+
+Test Ekibi
+Hugh "BOBO" Moore, lead
+Roger Romero, asst. lead
+Bryan Finoki, asst. lead
+Bertrand Estrellado
+Bob McGehee
+Eric Knudson
+Erik Rauch
+Jeffrey Gullett
+John Lowenthal
+Jonny Rice
+Scott Taylor
+Tim Temmerman
+
+Uluslararası Yapımcı
+Karen Ffinch
+
+Uluslararası Test Ekibi
+Erik O'Keady, lead
+Mark Montuya
+Matt Chang
+
+Baş Ses Tasarımcısı
+Nick Peck
+
+Ses Asistanı
+Andrew Cheney
+
+Besteci
+Clint Bajakian
+
+Hikâye Danışmanları
+Justin Lambros
+Michael Stemmle
+
+Seslendirme Yönetmeni/Yapımcısı
+Darragh O'Farrell
+
+Baş Ses Kurgucusu
+Cindy Wong
+
+Ses Kurgucusu
+Will Beckman
+
+Yardımcı Ses Kurgucusu
+Burke Pemberton
+
+Seslendirme ve Uluslararası Bölüm
+Koordinatörü
+Jennifer Sloan
+
+"The Raiders March"
+From the motion
+picture RAIDERS OF THE LOST ARK
+Written by John Williams
+Published by Bantha Music (BMI)
+and administered by Ensign Music
+Corporation throughout the world.
+
+
+Seslendirenler
+
+Indy
+David Esch
+
+Mei Ying
+Vivian Wu 
+
+Marshall Kai, Ch'in Shi-Huang-ti
+Keone Young
+
+Von Beck, Fildişi Avcısı
+(Güney Afrikalı)
+Nick Jameson
+
+Richter, Asker 3
+Kai Wulff
+
+Feng İkizi 1, Feng İkizi 2
+Jennifer Yen
+
+Wu Han
+Alan Drevin
+
+Homonculus, Triad Gulyabanisi
+Kevin Michael Richardson
+
+Asker 2
+Jim Ward
+
+Alman Anons Spikeri,
+Fildişi Avcısı (Rus)
+Phil Proctor
+
+Triad Eri 1, Triad Eri 2,
+Garson
+Arthur Eng
+
+Asker 1
+Herbert Primig
+
+Türk Paralı Asker
+Kerem Hanci
+ 
+Saray Muhafızı
+Lei Yin
+
+Ajan 1, Albay
+Torsten Voges
+
+Ajan 2, Subay
+Matt Lindquist
+
+Teşekkürler
+George Cheung
+Brooks Gardner
+
+Seslerin kaydedildiği yer:
+Screenmusic Studios
+
+Ses Mühendisleri
+Ernie Sheesly
+Gordon Suffield 
+Arnold Geher
+
+Yardımcı Ses Mühendisleri
+Eric Lewis
+Lisa Carlon
+Crystal Wright
+
+Chicago Recording Company
+Ses Mühendisi
+Michael Mason
+
+Yardımcı Ses Mühendisi
+Danny Karabaic
+
+Lucasfilm Licensing
+Stacy Cheregotis
+Amanda Burns
+Chris Gollaher
+Kristi Kaufman
+
+İçerik Koordinatörü
+Justin Lambros
+
+Ürün Pazarlama Müdürü
+Sam Saliba
+
+Pazarlama Koordinatörü
+Karina Hallum
+
+Halkla İlişkiler 
+Tom Sarris
+Heather Twist Phillips
+Alexis Mervin
+
+Uluslararası Pazarlama/Halkla İlişkiler
+Kathy Apostoli-Greene
+
+Satış ve Kanal Pazarlama
+Meredith Cahill
+Alyx Huynh
+Greg Robles
+Katy Walden
+Mike Maguire
+Tim Moore
+
+İnternet Pazarlama
+Jim Passalacqua
+Melissa Federoff
+Tony Deweese
+Patty Hill
+Cassia Dominguez
+
+Kılavuz Metni ve Tasarımı
+Gregory Harsh, Beeline Group
+
+Kılavuz Editörleri
+Mollie Boero
+Brett Rector
+
+Ambalaj
+Drew Struzan, İllüstrasyon
+Hamagami / Carroll &
+Associates, Tasarım
+
+Ürün Desteği Sorumlusu
+Jay Geraci
+
+Burning Goddesses
+Kellie Walker
+Wendy Kaplan
+
+
+Özel Teşekkürler
+Andre Bremer
+Brent Oster
+Camela McLanahan
+Catherine Durand
+Chip Hinnenberg
+Darren Hedges
+Daryll Jacobson
+Denise Gollaher
+Donna Czerwinski
+Emily Duval
+Gabriel McDonald
+Haden Blackman
+Hal Barwood
+Jannett Shirley-Paul
+Jason Horstman
+Jeff Kliment
+John Knowles
+Karen Chelini
+Lisa Star
+Malcolm Johnson
+Mark Barbolak
+Mark Cartwright
+Mary Beth Ratto
+Mary Bihr
+Matt Fillbrandt
+Mike Nelson
+Paul Purdy
+Peggy Stok
+Randy Breen
+RJ Berg
+Sandi Manesis
+Seth Steinberg
+Simon Jeffrey
+Victor Fajardo
+
+Kişisel Teşekkürler
+Gino Donatucci
+Heidi Druckemiller
+Reid Flemming
+Victor Horton
+Elaine Im
+Kid N' Kide
+Jennie Kim
+Dina King
+Crystal Matsuoka
+Androméda Mendez
+Simone Raclin
+Katerina Rigas
+Mike Verdu
+Annem ve Babam
+Ethan & Owen
+Amy & Jennifer
+
+Çok Özel Teşekkürler
+George Lucas

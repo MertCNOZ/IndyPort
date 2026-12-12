@@ -1,0 +1,297 @@
+[IDS_NEW_GAME]Yeni Oyun
+[IDS_LOAD_GAME]Oyun Yükle
+[IDS_START_GAME]Başla
+[IDS_OPTIONS]Seçenekler
+[IDS_SELECT_STORAGE_DEVICE]Kayıt Aygıtını Seçin
+[IDS_SELECT_CONFIG_SETTINGS]İstediğiniz Ayarları Seçin
+[IDS_CARD1]HB 1
+[IDS_CARD2]HB 2
+[IDS_HARDDRIVE]Sabit Disk
+[IDS_TOTAL_BLOCKS]Toplam Blok
+[IDS_AVAILABLE_BLOCKS]Boş Blok
+[IDS_CONTROLLER]Kumanda
+[IDS_AUDIO]Ses
+[IDS_DISPLAY]Görüntü
+[IDS_DELETE]Sil
+[IDS_SAVED_GAMES]Kayıtlı Oyunlar
+[IDS_CHAPTERS]Bölümler
+[IDS_CONCEPT_ART_GALLERY]Konsept Çizim Galerisi
+[IDS_SELECT_CONTROL_CONFIG]İstediğiniz Kumanda Düzenini Seçin
+[IDS_CONFIG1]Düzen 1
+[IDS_CONFIG2]Düzen 2
+[IDS_CONFIG3]Düzen 3
+[IDS_SELECT_AUDIO_CONFIG]İstediğiniz Ses Ayarlarını Seçin
+[IDS_MUSIC]Müzik
+[IDS_SFX]Efektler
+[IDS_VOICE]Konuşma
+[IDS_1ST_PERSON]Birinci Şahıs
+[IDS_TARGET]Hedef
+[IDS_ACTION]Eylem
+[IDS_JUMP_SWIM]Zıpla/Yüz
+[IDS_ATTACK_1]Saldırı 1
+[IDS_ATTACK_2]Saldırı 2
+[IDS_CAMERA_SLASH]Kamera/
+[IDS_PAUSE]Duraklat
+[IDS_MOVE]Hareket
+[IDS_NOT_USED]Kullanılmıyor
+[IDS_INVENTORY]Envanter
+[IDS_NOT_USED_B](Kullanılmıyor)
+[IDS_HOLSTER_B](Kılıfa Koy)
+[IDS_SELECT_DISPLAY_CONFIG]İstediğiniz Görüntü Ayarlarını Seçin
+[IDS_CALIB_BRIGHTNESS]Parlaklık
+[IDS_SUBTITLES]Altyazılar
+[IDS_ON]Açık
+[IDS_OFF]Kapalı
+[IDS_ARE_YOU_SURE_YOU]Gerçekten
+[IDS_WANT_TO_DELETE]SİLMEK istiyor musunuz?
+[IDS_YES]Evet
+[IDS_NO]Hayır
+[IDS_RESUME]Devam Et
+[IDS_QUIT]Çık
+[IDS_WANT_TO_QUIT]ÇIKMAK istiyor musunuz?
+[IDS_CREDITS]Yapımcılar
+[IDS_RUMBLE]Titreşim
+[IDS_50000]- 50.000+
+[IDS_CREATE_A_NEW_SESSION]Xbox Sabit Diskinde Yeni Oyun Başlat, adı:
+[IDS_SELECT_DIFFICULTY]İstediğiniz Zorluk Seviyesini Seçin
+[IDS_EASY]Kolay
+[IDS_HARD]Zor
+[IDS_DIFFICULTY]Zorluk
+[IDS_HEADPHONES]Kulaklık
+[IDS_NO_SAVED_GAMES]Kayıtlı Oyun Yok
+[IDS_PRESS_START_TO_BEGIN]START'a Basın
+[IDS_NORMAL]Normal
+[IDS_OBJECTIVES]Görevler
+[IDS_1]1
+[IDS_2]2
+[IDS_3]3
+[IDS_4]4
+[IDS_CONTROLS]Kontroller
+[IDS_CONFIGURATION]Düzen
+[IDS_THIRD_PERSON]3. Şahıs
+[IDS_FIRST_PERSON]1. Şahıs
+[IDS_INVERT_HORIZONTAL]Yatayı Ters Çevir
+[IDS_INVERT_VERTICAL]Dikeyi Ters Çevir
+[IDS_SELECT]Seç
+[IDS_EXIT]Çıkış
+[IDS_CONFIRM]Onayla
+[IDS_CANCEL]İptal
+[IDS_GUARD_MODE]Savunma Modu
+[IDS_CONTINUE]Devam
+[IDS_THE_END]Son
+[IDS_AFTER_LIFE]Öbür Dünya
+[IDS_SELECT_SESSION]Oturum Seçin
+[IDS_SELECT_CHECKPOINT]Kontrol Noktaları
+[IDS_CHOOSE_YOUR_DESTINY]Kaderini Seç
+[IDS_TIPS]İpuçları
+[IDS_ARENA_1]Arena 1
+[IDS_ARENA_2]Arena 2
+[IDS_ARENA_3]Arena 3
+[IDS_ARENA_4]Arena 4
+[IDS_SET_DIFFICULTY_LEVEL]Zorluk Seviyesini Ayarla
+[IDS_CONTINUE]Devam
+[IDS_ARTIFACTS]Eserler
+[IDS_5]5
+[IDS_6]6
+[IDS_7]7
+[IDS_8]8
+[IDS_9]9
+[IDS_10]10
+[IDS_MESH_DETAIL]Model Ayrıntısı
+[IDS_HIGH]Yüksek
+[IDS_LOW]Düşük
+[IDS_TEXTURE_DETAIL]Doku Ayrıntısı
+[IDS_SHADOWS]Gölgeler
+[IDS_RESOLUTION]Çözünürlük
+[IDS_SELECT_RESOLUTION]Çözünürlük Seçin
+[IDS_ROPE]İp
+[IDS_HOTKEY]Kısayol Tuşu
+[IDS_CAMERA]Kamera
+[IDS_BIT_DEPTH]Renk Derinliği
+[IDS_FORWARD]İleri
+[IDS_BACK]Geri
+[IDS_ESC]ESC
+[IDS_BACKSPACE]Backspace
+[IDS_TAB]Tab
+[IDS_RETURN]Enter
+[IDS_LCONTROL]Sol Ctrl
+[IDS_LSHIFT]Sol Shift
+[IDS_RSHIFT]Sağ Shift
+[IDS_NUMPAD*]Sayı Tuşu *
+[IDS_SPACE]Boşluk
+[IDS_NUMPAD7]Sayı Tuşu 7
+[IDS_NUMPAD8]Sayı Tuşu 8
+[IDS_NUMPAD9]Sayı Tuşu 9
+[IDS_NUMPAD-]Sayı Tuşu -
+[IDS_NUMPAD4]Sayı Tuşu 4
+[IDS_NUMPAD5]Sayı Tuşu 5
+[IDS_NUMPAD6]Sayı Tuşu 6
+[IDS_NUMPAD+]Sayı Tuşu +
+[IDS_NUMPAD1]Sayı Tuşu 1
+[IDS_NUMPAD2]Sayı Tuşu 2
+[IDS_NUMPAD3]Sayı Tuşu 3
+[IDS_NUMPAD0]Sayı Tuşu 0
+[IDS_NUMPAD.]Sayı Tuşu .
+[IDS_NUMPAD=]Sayı Tuşu =
+[IDS_NUMPADENTER]Sayı Tuşu Enter
+[IDS_RCONTROL]Sağ Ctrl
+[IDS_NUMPAD/]Sayı Tuşu /
+[IDS_HOME]Home
+[IDS_UP]Yukarı
+[IDS_PAGEUP]Page Up
+[IDS_LEFT]Sol
+[IDS_RIGHT]Sağ
+[IDS_END]End
+[IDS_DOWN]Aşağı
+[IDS_PAGEDOWN]Page Down
+[IDS_INSERT]Insert
+[IDS_DELETE]Sil
+[IDS_KEYBOARD]Klavye
+[IDS_MOUSE]Fare
+[IDS_CONTROLLER]Kumanda
+[IDS_BUTTON]Tuş
+[IDS_BLOCK]Blok
+[IDS_LOCK_ON]Kilitlen
+[IDS_REMAP_BLURB]Bir tuşa basın ...
+[IDS_BINDINGS]Tuş Atamaları
+[IDS_RESTORE_DEFAULTS]Varsayılanlara Dön
+[IDS_WINE_COIN]Şarap Sikkesi
+[IDS_BROADSWORD]Kılıç
+[IDS_CHINESE_SPEAR]Çin Mızrağı
+[IDS_SEAHORSE_COIN]Denizatı Sikkesi
+[IDS_TRIDENT_COIN]Üç Dişli Mızrak Sikkesi
+[IDS_KRAKEN_COIN]Kraken Sikkesi
+[IDS_MIRROR_OF_DREAMS]Düşler Aynası
+[IDS_DRAGON_SHARD]Ejderha Parçası
+[IDS_ORB_SHARD]Küre Parçası
+[IDS_PHOENIX_SHARD]Anka Parçası
+[IDS_SPEARGUN]Zıpkın Tüfeği
+[IDS_SUPER_SPEARGUN]Süper Zıpkın Tüfeği
+[IDS_CROSSBOW]Arbalet
+[IDS_CROSSBOW_AMMO]Arbalet Oku
+[IDS_LEVER_HANDLE]Kol Sapı
+[IDS_LIQUOR_BOTTLE]İçki Şişesi
+[IDS_MP_40]MP-40 Makineli
+[IDS_HEART_OF_THE_DRAGON]Ejderhanın Kalbi
+[IDS_REVOLVER]Altıpatlar
+[IDS_LUGER]Luger
+[IDS_MAUSER]Mauser
+[IDS_DEMO_CHARGE]Yıkım Patlayıcısı
+[IDS_SOUL_CRYSTAL]Ruh Kristali
+[IDS_BLUE_TORCH]Mavi Meşale
+[IDS_TURKISH_KNIFE]Türk Bıçağı
+[IDS_BOOK]Kitap
+[IDS_MACHETE]Pala
+[IDS_PIPE]Boru
+[IDS_WHIP]Kırbaç
+[IDS_CANTEEN]Matara
+[IDS_DYNAMITE]Dinamit
+[IDS_GRENADE]El Bombası
+[IDS_DYNAMITE_BUNDLE]Dinamit Demeti
+[IDS_RELOAD]Doldur
+[IDS_RESTART]Yeniden Başla
+[IDS_SHOVEL]Kürek
+[IDS_TABLE_LEG]Masa Ayağı
+[IDS_BROKEN_SWORD]Kırık Kılıç
+[IDS_SATCHEL]Çanta
+[IDS_VEGAS_MANIFESTO]Vega'nın Manifestosu
+[IDS_PRAGUE_MAP]Prag Haritası
+[IDS_ISTANBUL_MAP]İstanbul Haritası
+[IDS_CEYLON_MAP]Seylan Haritası
+[IDS_LIBRARY_KEY]Kütüphane Anahtarı
+[IDS_DRAW_PACK]Çek/Kaldır
+[IDS_OPEN_DRAW]Aç/Çek
+[IDS_SCROLL]Kaydır
+[IDS_CLOSE_PACK]Kapat/Kaldır
+[IDS_CHAIR]Sandalye
+[IDS_CRATE]Sandık
+[IDS_TABLE]Masa
+[IDS_SHELVES]Raflar
+[IDS_SHOTGUN]Pompalı Tüfek
+[IDS_SHOTGUN_AMMO]Pompalı Fişeği
+[IDS_MP_40_AMMO]MP-40 Mermisi
+[IDS_THOMPSON_SMG]Thompson Makineli
+[IDS_THOMPSON_SMG_AMMO]Thompson Mermisi
+[IDS_REVOLVER_AMMO]Altıpatlar Mermisi
+[IDS_LUGER_AMMO]Luger Mermisi
+[IDS_MAUSER_AMMO]Mauser Mermisi
+[IDS_MAHAVATU_MASK]Mahavatu Maskesi
+[IDS_HAT]Şapka
+[IDS_SKULL]Kafatası
+[IDS_ENTER_NAME]Bir Ad Girin
+[IDS_NOT_ENOUGH_HD_SPACE]Xbox'ınızda oyun kaydetmek için yeterli boş blok yok. %d blok daha boşaltmanız gerekiyor. Kaydetmeden devam etmek için A'ya, blok boşaltmak için B'ye basın.
+[IDS_UNABLE_TO_LOAD]Kayıtlı oturum yüklenemedi. Devam etmek için A'ya basın.
+[IDS_OK]Tamam
+[IDS_UNABLE_TO_CREATE_SAVEGAME]Sabit diskte oturum oluşturulamadı. Yeterli boş yer olduğundan emin olun
+[IDS_TOO_MANY_SAVE_GAMES]Oluşturulabilecek en fazla sayıda oturuma ulaştınız
+[IDS_PACHENG]PaCheng
+[IDS_SESSION_EXISTS]Üzerine yazılsın mı?
+[IDS_BEAKER]Beher
+[IDS_MEDKIT]İlk Yardım Çantası
+[IDS_SPEARGUN_AMMO]Zıpkın
+[IDS_CONFIRM_QUIT]Çıkmak istediğinize emin misiniz?
+[IDS_INSERT_CONTROLLER_EXPLICIT]Lütfen kumandayı %d numaralı girişe yeniden takın ve devam etmek için START'a basın
+[IDS_INSERT_CONTROLLER]Lütfen kumandayı yeniden takın ve devam etmek için START'a basın
+[IDS_CEYLON]Seylan
+[IDS_PRAGUE]Prag
+[IDS_ISTANBUL]İstanbul
+[IDS_HONG_KONG]Hong Kong
+[IDS_PENG_LAI_LAGOON]Peng Lai Lagünü
+[IDS_PENG_LAI_MOUNTAINS]Peng Lai Dağları
+[IDS_BLACK_DRAGON_FORTRESS]Kara Ejderha Kalesi
+[IDS_TEMPLE_OF_KONG_TIEN]Kong Tien Tapınağı
+[IDS_THE_EMPERORS_TOMB]İmparatorun Mezarı
+[IDS_THE_NETHERWORLD]Yeraltı Dünyası
+[IDS_CONFIRM_DELETE]Bu oturumu silmek istediğinize emin misiniz?
+[IDS_LOAD]Yükle
+[IDS_OXYGEN_TANK]Oksijen Tüpü
+[IDS_HEALTH_POTION]Sağlık İksiri
+[IDS_IRON_SKIN_POTION]Demir Deri İksiri
+[IDS_TIGER_STRENGTH_POTION]Kaplan Gücü İksiri
+[IDS_PANZERSCHRECK]Panzerschreck
+[IDS_PANZERSCHRECK_AMMO]Panzerschreck Roketi
+[IDS_SPEARGUN]Zıpkın Tüfeği
+[IDS_SECURITY_PASS]Giriş Kartı
+[IDS_THROWING_KNIFE]Fırlatma Bıçağı
+[IDS_METAL_PIPE]Metal Boru
+[IDS_HEART_OF_KAURU_WATU]Kauru Watu'nun Kalbi
+[IDS_TORCH]Meşale
+[IDS_ARTIFACT]Eser
+[IDS_CROWN]Taç
+[IDS_IDOL2]Ramba Vihara Putu
+[IDS_MASKA1]Mahavatu Maskesi
+[IDS_PLATE5]Port Negombo Kalıntısı
+[IDS_MASKA4]Sistersiyen Maskesi
+[IDS_PLATE1]Libuse Madalyonu
+[IDS_TABLET]Stochov Parçası
+[IDS_PLATE2]Osmanlı Mührü
+[IDS_SCROLLA]Piri Reis El Yazması
+[IDS_TABLET5]Delos Bildirgesi
+[IDS_IDOL1]Longshan Putu
+[IDS_MASKA3]Tai-Tsu Maskesi
+[IDS_PLATE4]Qianlong Tabağı
+[IDS_PLATE3]Sancai Tabağı
+[IDS_SCROLLA5]Sima Qian Shiji
+[IDS_TABLET4]Longjiang Tableti
+[IDS_IDOL4]Zhao Mo Ritonu
+[IDS_SCROLLA4]Gui Jian Tomarı
+[IDS_TABLET2]Changan Taşı
+[IDS_IDOL3]Yuan Xiang
+[IDS_MASKA2]Cambaluc Maskesi
+[IDS_TABLET6]Qi Mermer Steli
+[IDS_PLATE6]Yuyao Tavası
+[IDS_MASKA5]Liaoning Mianjin
+[IDS_TABLET7]Henan Bei
+[IDS_IDOL]Shang Heykelciği
+[IDS_SCROLLA3]Qin Kanun Kitabı
+[IDS_TABLET3]Yeşim Liubo Tahtası
+[IDS_MASKA]Gao Mezar Maskesi
+[IDS_PLATE]Teber Levhası
+[IDS_TABLET1]Shi Huangdi Cong
+[IDS_GONG_MALLET]Gong Tokmağı
+[IDS_EMPTY]Boş
+[IDS_TABLE_OF_CONTENTS]İçindekiler
+[IDS_GALLERY]Galeri
+[IDS_CANT_USE_SESSION_NAME]Bu oturum adı zaten kullanılıyor. Lütfen başka bir ad girin.
+[IDS_PRESS_ANY_BUTTON_TO_EXIT]Çıkmak için bir tuşa basın
+[IDS_THROW]Fırlat
