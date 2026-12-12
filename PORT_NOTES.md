@@ -501,6 +501,9 @@ draft can become `sdk/xdk/5120/layout.toml`; DSOUND and XPP match 4831.
   an archive (first "BankGothic Lt BT\0", the next 4 MB), patches that copy and keeps the changed bytes: 20 KB in
   67 spans, made once per archive and run (0.17 s). Checked offline: the patched res_null.pak's fonts are the
   checked indy.mbf's, nothing else changes. The indy.mbf overlay stays for the copy on Z:.
+- Colour: the textures are not white everywhere. A block with ink has colours white and black (ink on white), an
+  empty block black and black, so new ink drawn into the empty boxes came out black (second test). Every block
+  encoded again gets white, white, index 0 (kMade 3).
 - Font: interfc\indy.mbf has five sizes of BankGothic Lt BT ("BankGothic Lt BT\0", height i32, ..., at +20 width,
   height, DXT5 size; data at +32; at data + size + 12 a table of 255 glyphs from character 1, 24 bytes: u0 v0 u1 v1
   floats, three int16 metrics). Same textures in both releases (keys 32e55458f7625521, cbea35c4c8d7f69c,

@@ -118,7 +118,7 @@ std::vector<uint8_t> Encode(const std::vector<uint8_t>& in) {
 // ---- the font
 
 constexpr char kFontName[] = "BankGothic Lt BT";
-constexpr char kMade[] = "2";  // the way the files are made: a change here makes them again
+constexpr char kMade[] = "3";  // the way the files are made: a change here makes them again
 
 struct Rect {
     float u0, v0, u1, v1;  // in texels
@@ -329,6 +329,10 @@ void EncodeAlpha(Font& f, int x0, int y0, int x1, int y1) {
                 bits |= uint64_t(best) << (3 * i);
             }
             for (int k = 0; k < 6; k++) b[2 + k] = uint8_t(bits >> (8 * k));
+            // the colour white: an empty block's is black, which the new ink would take (a white block of the
+            // font has white and black, its ink on white)
+            b[8] = b[9] = b[10] = b[11] = 0xFF;
+            b[12] = b[13] = b[14] = b[15] = 0;
         }
 }
 
