@@ -21,6 +21,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <cstdio>
 #include <cstring>
 #include <filesystem>
 #include <fstream>
@@ -33,6 +34,10 @@
 #include "core/log.h"
 
 namespace fs = std::filesystem;
+
+namespace kernel {
+bool ReadGameFile(const std::string& xbox_path, std::vector<uint8_t>& out);  // kernel.h
+}
 
 namespace game {
 
@@ -111,7 +116,7 @@ std::vector<uint8_t> Encode(const std::vector<uint8_t>& in) {
 // ---- the font
 
 constexpr char kFontName[] = "BankGothic Lt BT";
-constexpr char kMade[] = "1";  // the way the files are made: a change here makes them again
+constexpr char kMade[] = "2";  // the way the files are made: a change here makes them again
 
 struct Rect {
     float u0, v0, u1, v1;  // in texels
@@ -413,35 +418,45 @@ bool PatchFont(std::vector<uint8_t>& file) {
 
 // ---- where things are
 
-// the Z: folder a host path is in (hdd\Z, hdd\Z_EU) and the path inside it, lower case with backslashes
-bool InCache(const std::string& host, std::string* hdd, std::string* folder, std::string* rel) {
-    std::string p = host;
-    std::replace(p.begin(), p.end(), '/', '\\');
-    std::string low = p;
+// the path the game names under the disc (D:) or the Z: cache, lower case: "interfc\\indy.mbf"; empty elsewhere
+std::string GamePath(const std::string& device) {
+    std::string low = device;
+    std::replace(low.begin(), low.end(), '/', '\\');
     std::transform(low.begin(), low.end(), low.begin(), [](unsigned char ch) { return char(std::tolower(ch)); });
-    size_t at = low.rfind("\\hdd\\z");
-    if (at == std::string::npos) return false;
-    size_t s = at + 5, e = low.find('\\', s);
-    if (e == std::string::npos) return false;
-    *hdd = p.substr(0, at + 4);
-    *folder = p.substr(s, e - s);
-    *rel = low.substr(e + 1);
-    // only the English data: another language's files have names of their own anyway
-    std::string fl = low.substr(s, e - s);
-    return fl == "z" || fl == "z_eu";
+    for (const char* dev : {"\\device\\cdrom0\\", "\\device\\harddisk0\\partition5\\"}) {
+        size_t n = std::strlen(dev);
+        if (low.compare(0, n, dev) == 0) return low.substr(n);
+    }
+    return {};
 }
 
-std::string Made(const fs::path& out, const fs::path& from, bool font) {
+uint64_t Fnv(const std::vector<uint8_t>& data) {
+    uint64_t h = 14695981039346656037ull;
+    for (uint8_t b : data) h = (h ^ b) * 1099511628211ull;
+    return h;
+}
+
+// the translation's text in the game's encoding, made again when the translation is newer
+std::string MadeText(const fs::path& out, const fs::path& from) {
     if (Fresh(out, from)) return out.string();
     std::vector<uint8_t> data;
-    if (!ReadAll(from, data)) return {};
-    if (font) {
-        if (!PatchFont(data)) {
-            LOGW("translation: %s is not the font this knows, left as it is", from.string().c_str());
-            return {};
-        }
-    } else {
-        data = Encode(data);
+    if (!ReadAll(from, data) || !WriteAll(out, Encode(data))) return {};
+    LOGR("translation: made %s", out.string().c_str());
+    return out.string();
+}
+
+// the font with the letters it lacks, one per font file the game has (the USA and the Europe files differ)
+std::string MadeFont(const fs::path& dir, const std::string& device, const std::string& host) {
+    std::vector<uint8_t> data;
+    if (host.empty() ? !kernel::ReadGameFile(device, data) : !ReadAll(host, data)) return {};
+    char name[32];
+    std::snprintf(name, sizeof(name), "%016llx", (unsigned long long)Fnv(data));
+    fs::path out = dir / name / "indy.mbf";
+    std::error_code ec;
+    if (fs::is_regular_file(out, ec)) return out.string();
+    if (!PatchFont(data)) {
+        LOGR("translation: %s is not the font this knows, left as it is", device.c_str());
+        return {};
     }
     if (!WriteAll(out, data)) return {};
     LOGR("translation: made %s", out.string().c_str());
@@ -450,22 +465,20 @@ std::string Made(const fs::path& out, const fs::path& from, bool font) {
 
 }  // namespace
 
-// GameInfo::overlay: the file the game reads in place of host
-std::string Overlay(const std::string& host) {
+// GameInfo::overlay: the file the game reads in place of one on the disc or the Z: cache
+std::string Overlay(const std::string& device, const std::string& host) {
     if (g_translation.empty()) return {};
-    std::string hdd, folder, rel;
-    if (!InCache(host, &hdd, &folder, &rel)) return {};
+    std::string rel = GamePath(device);
+    if (rel.empty()) return {};
     std::lock_guard l(g_lock);
-    // made once into the hard disk folder (a new kMade makes them again)
-    fs::path made = fs::path(hdd) / "translation" / kMade / g_translation / folder / rel;
-    if (rel == "interfc\\indy.mbf") {
-        if (g_translation != "tr") return {};
-        return Made(made, host, true);
-    }
+    // made once into the hard disk folder (a new kMade makes them all again)
+    fs::path made = app::ExeDir() / "hdd" / "translation" / kMade / g_translation;
+    if (rel == "interfc\\indy.mbf") return g_translation == "tr" ? MadeFont(made / "font", device, host) : std::string();
+    // other languages' files have names of their own (strings_fra.str), so a name is the English file
     fs::path text = app::ExeDir() / "translations" / g_translation / rel;
     std::error_code ec;
     if (!fs::is_regular_file(text, ec)) return {};
-    return Made(made, text, false);
+    return MadeText(made / "text" / rel, text);
 }
 
 }  // namespace game

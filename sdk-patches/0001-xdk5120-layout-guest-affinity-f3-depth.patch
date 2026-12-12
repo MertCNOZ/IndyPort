@@ -1,5 +1,5 @@
 diff --git a/runtime/app/app.h b/runtime/app/app.h
-index 229e2fa..7e9e3ee 100644
+index 229e2fa..41cb479 100644
 --- a/runtime/app/app.h
 +++ b/runtime/app/app.h
 @@ -22,14 +22,30 @@ struct Settings {
@@ -52,7 +52,7 @@ index 229e2fa..7e9e3ee 100644
  struct GameFiles {
      std::filesystem::path dir;
      std::vector<uint8_t> xbe;
-@@ -100,9 +121,25 @@ struct GameInfo {
+@@ -100,9 +121,26 @@ struct GameInfo {
      void (*rumble)(int port, uint16_t& left, uint16_t& right);
      // xbe file name, SHA-1: other releases the executable runs, each from its own [xbe] named config
      std::vector<std::pair<const char*, const char*>> releases;
@@ -67,9 +67,10 @@ index 229e2fa..7e9e3ee 100644
 +    std::vector<std::pair<const char*, const wchar_t*>> handovers;
 +    // the release has several languages: the language setting is the console's; else the console is English
 +    bool languages = false;
-+    // a file the game opens to read (the host path its Xbox path resolves to): another host file to read in its
-+    // place, such as a translation, or empty for the file itself. Never for a file opened to write.
-+    std::string (*overlay)(const std::string& host) = nullptr;
++    // a file the game opens to read: another host file to read in its place, such as a translation, or empty for
++    // the file itself. device is its path under its device ("\\Device\\CdRom0\\interfc\\a.txt", links followed),
++    // host the host file it resolves to, empty on the disc image. Never for a file opened to write.
++    std::string (*overlay)(const std::string& device, const std::string& host) = nullptr;
  };
  extern const GameInfo kGame;
  
@@ -1734,7 +1735,7 @@ index 5cfc290..f14db90 100644
      // a quick reboot into this title left its launch data page behind
      g_launch_file = data_dir + "/launch.bin";
 diff --git a/runtime/kernel/files.cpp b/runtime/kernel/files.cpp
-index f44b26d..c5b8dbb 100644
+index f44b26d..3714713 100644
 --- a/runtime/kernel/files.cpp
 +++ b/runtime/kernel/files.cpp
 @@ -6,6 +6,7 @@
@@ -1763,17 +1764,37 @@ index f44b26d..c5b8dbb 100644
      for (auto& [k, v] : g_devices) {
          std::error_code ec;
          fs::create_directories(v, ec);
-@@ -311,6 +312,18 @@ uint32_t OpenOnDisc(const Disc::Entry* e, const std::string& name, uint32_t hand
+@@ -229,6 +230,7 @@ std::string QuerySymbolicLink(const std::string& link) {
+ namespace {
+ 
+ struct Target {
++    std::string device;                  // the path under its device, links followed ("\\Device\\CdRom0\\a.txt")
+     std::string host;                    // empty on the disc image or unmapped
+     bool disc = false;                   // on the mounted disc image
+     const Disc::Entry* entry = nullptr;  // there: the file or folder, null when missing
+@@ -272,8 +274,8 @@ Target Resolve(const std::string& xbox_path, uint32_t root_handle) {
+     for (auto& part : parts)
+         if (part.find(':') != std::string::npos) return {};
+     if (best->first == kCdRom)
+-        if (const Disc* disc = MountedDisc()) return {{}, true, disc->Find(parts)};
+-    return {MatchCase(best->second, parts).string()};
++        if (const Disc* disc = MountedDisc()) return {p, {}, true, disc->Find(parts)};
++    return {p, MatchCase(best->second, parts).string()};
+ }
+ 
+ // a bare name with no device is missing in \??, any longer path misses a folder first
+@@ -311,6 +313,19 @@ uint32_t OpenOnDisc(const Disc::Entry* e, const std::string& name, uint32_t hand
  
  std::string ResolvePath(const std::string& xbox_path, uint32_t root_handle) { return Resolve(xbox_path, root_handle).host; }
  
 +namespace {
-+// a file opened to read: the game's overlay in its place when it has one (GameInfo::overlay)
-+std::string ReadHost(const std::string& host) {
-+    if (host.empty() || !app::kGame.overlay) return host;
-+    std::string o = app::kGame.overlay(host);
++// a file opened to read, on a host folder or the disc image: the game's overlay to read in its place
++// (GameInfo::overlay), empty for none
++std::string Overlay(const Target& t) {
++    if (!app::kGame.overlay || (t.disc ? !t.entry || t.entry->dir : t.host.empty())) return {};
++    std::string o = app::kGame.overlay(t.device, t.host);
 +    std::error_code ec;
-+    if (o.empty() || !fs::is_regular_file(o, ec)) return host;
++    if (o.empty() || !fs::is_regular_file(o, ec)) return {};
 +    LOG_FIRST(100, "overlay %s", o.c_str());
 +    return o;
 +}
@@ -1782,7 +1803,7 @@ index f44b26d..c5b8dbb 100644
  bool ReadGameFile(const std::string& xbox_path, std::vector<uint8_t>& out) {
      Target t = Resolve(xbox_path, 0);
      if (t.disc) {
-@@ -328,12 +341,13 @@ bool ReadGameFile(const std::string& xbox_path, std::vector<uint8_t>& out) {
+@@ -328,12 +343,14 @@ bool ReadGameFile(const std::string& xbox_path, std::vector<uint8_t>& out) {
  
  KERNEL_EXPORT(190, NtCreateFile, 9) {
      uint32_t handle_out = a[0], access = a[1], attrs = a[2], iosb = a[3], disposition = a[7], options = a[8];
@@ -1790,33 +1811,38 @@ index f44b26d..c5b8dbb 100644
      uint32_t root;
      std::string name = ObjectName(attrs, &root);
      Target t = Resolve(name, root);
-     if (t.disc) return OpenOnDisc(t.entry, name, handle_out, iosb, disposition, options);
+-    if (t.disc) return OpenOnDisc(t.entry, name, handle_out, iosb, disposition, options);
 -    const std::string& host = t.host;
 +    // GENERIC_WRITE, GENERIC_ALL, FILE_WRITE_DATA, FILE_APPEND_DATA
 +    bool reading = disposition == 1 && !(access & (0x40000000u | 0x10000000u | 0x2u | 0x4u));
-+    const std::string host = reading ? ReadHost(t.host) : t.host;
++    const std::string over = reading ? Overlay(t) : std::string();
++    if (t.disc && over.empty()) return OpenOnDisc(t.entry, name, handle_out, iosb, disposition, options);
++    const std::string host = over.empty() ? t.host : over;
      if (host.empty()) {
          LOGW("NtCreateFile: no mapping for %s", name.c_str());
          uint32_t status = Unmapped(name);
-@@ -412,6 +426,7 @@ KERNEL_EXPORT(190, NtCreateFile, 9) {
+@@ -412,6 +429,7 @@ KERNEL_EXPORT(190, NtCreateFile, 9) {
          IoStatus(iosb, kObjectPathNotFound, 0);
          return kObjectPathNotFound;
      }
-+    if (host != t.host) mode = "rb";  // an overlay is only read
++    if (!over.empty()) mode = "rb";  // an overlay is only read
      FILE* fp = std::fopen(host.c_str(), mode);
      if (!fp && std::string(mode) == "r+b") fp = std::fopen(host.c_str(), "rb");  // read only media
      if (!fp) {
-@@ -437,7 +452,8 @@ KERNEL_EXPORT(202, NtOpenFile, 6) {
+@@ -436,8 +454,10 @@ KERNEL_EXPORT(202, NtOpenFile, 6) {
+     uint32_t root;
      std::string name = ObjectName(attrs, &root);
      Target t = Resolve(name, root);
-     if (t.disc) return OpenOnDisc(t.entry, name, handle_out, iosb, 1, options);
+-    if (t.disc) return OpenOnDisc(t.entry, name, handle_out, iosb, 1, options);
 -    const std::string& host = t.host;
-+    const std::string host = ReadHost(t.host);
-+    bool overlaid = host != t.host;
++    const std::string over = Overlay(t);
++    if (t.disc && over.empty()) return OpenOnDisc(t.entry, name, handle_out, iosb, 1, options);
++    const std::string host = over.empty() ? t.host : over;
++    bool overlaid = !over.empty();
      std::error_code ec;
      if (host.empty() || !fs::exists(host, ec)) {
          LOG_FIRST(200, "missing %s", name.c_str());
-@@ -449,7 +465,7 @@ KERNEL_EXPORT(202, NtOpenFile, 6) {
+@@ -449,7 +469,7 @@ KERNEL_EXPORT(202, NtOpenFile, 6) {
      f->xbox = Normalize(name);
      f->dir = fs::is_directory(host, ec);
      if (!f->dir) {
@@ -1825,7 +1851,7 @@ index f44b26d..c5b8dbb 100644
          if (!f->fp) f->fp = std::fopen(host.c_str(), "rb");
          if (!f->fp) return kAccessDenied;
      }
-@@ -577,10 +593,23 @@ KERNEL_EXPORT(226, NtSetInformationFile, 5) {
+@@ -577,10 +597,23 @@ KERNEL_EXPORT(226, NtSetInformationFile, 5) {
              std::string target = ReadAnsiString(in + 8);
              std::string host = ResolvePath(target, root);
              if (host.empty()) return kObjectPathNotFound;
@@ -1851,15 +1877,17 @@ index f44b26d..c5b8dbb 100644
              break;
          }
          case 4:  // basic, times and attributes are not kept
-@@ -687,7 +716,7 @@ KERNEL_EXPORT(210, NtQueryFullAttributesFile, 2) {
+@@ -686,7 +719,9 @@ KERNEL_EXPORT(210, NtQueryFullAttributesFile, 2) {
+         LOG_FIRST(200, "missing %s", name.c_str());
          return kObjectNameNotFound;
      }
-     if (t.disc) FillNetworkInfo(a[1], *t.entry);
--    else FillNetworkInfo(a[1], t.host);
-+    else FillNetworkInfo(a[1], ReadHost(t.host));
+-    if (t.disc) FillNetworkInfo(a[1], *t.entry);
++    const std::string over = Overlay(t);
++    if (!over.empty()) FillNetworkInfo(a[1], over);
++    else if (t.disc) FillNetworkInfo(a[1], *t.entry);
+     else FillNetworkInfo(a[1], t.host);
      return kSuccess;
  }
- 
 diff --git a/runtime/kernel/kernel.h b/runtime/kernel/kernel.h
 index 163ea09..87cc885 100644
 --- a/runtime/kernel/kernel.h

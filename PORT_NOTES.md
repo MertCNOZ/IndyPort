@@ -485,10 +485,15 @@ draft can become `sdk/xdk/5120/layout.toml`; DSOUND and XPP match 4831.
   items, 297), gameinfo\strings\gen_dialogue.str and m01-m10_dialogue.str (subtitles), gameinfo\tips.txt,
   objectives.txt, missionlist.txt (chapter names), interfc\credits.txt. USA and Europe English files are the same
   but for strings.str (Europe has two more lines) and credits' trailing spaces, so one translation serves both.
-- SDK: GameInfo::overlay(host) gives another host file for a file opened to read (NtOpenFile, NtCreateFile with
-  FILE_OPEN and no write access, NtQueryFullAttributesFile); never for writes, so the game's install still writes
-  its own files. src/common/translation.cpp: under hdd\Z or hdd\Z_EU, translations\tr\<path> (UTF-8 in the repo)
-  is encoded once into hdd\translation\1\tr\<Z folder>\<path> and read from there.
+- SDK: GameInfo::overlay(device, host) gives another host file for a file opened to read (NtOpenFile,
+  NtCreateFile with FILE_OPEN and no write access, NtQueryFullAttributesFile), on a host folder or on the disc
+  image (host empty there); never for writes, so the game's install still writes its own files. device is the
+  path under its device with links followed (\Device\CdRom0\..., \Device\Harddisk0\Partition5\... for Z:).
+  src/common/translation.cpp: for a path on D: or Z:, translations\tr\<path> (UTF-8 in the repo) is encoded once
+  into hdd\translation\2\tr\text\<path> and read from there.
+- The text is read from Z: (the game copies it there), but the font is read from the disc: the first test showed
+  the text right and the letters as Latin-1's Ý Þ Ð ý þ ð, the font file never overlaid. The patched font is
+  hdd\translation\2\tr\font\<FNV-1a of the original>\indy.mbf, one per font file (USA and Europe differ).
 - Font: interfc\indy.mbf has five sizes of BankGothic Lt BT ("BankGothic Lt BT\0", height i32, ..., at +20 width,
   height, DXT5 size; data at +32; at data + size + 12 a table of 255 glyphs from character 1, 24 bytes: u0 v0 u1 v1
   floats, three int16 metrics). Same textures in both releases (keys 32e55458f7625521, cbea35c4c8d7f69c,

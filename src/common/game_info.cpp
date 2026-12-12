@@ -42,7 +42,7 @@ bool MenuMessage(uint32_t msg, uintptr_t wp);
 void MenuFonts(void* hwnd);
 void MenuDraw();
 extern std::string g_translation;  // translation.cpp
-std::string Overlay(const std::string& host);
+std::string Overlay(const std::string& device, const std::string& host);
 
 // the settings file's extra keys: the gamepad mapping, and the modern button icons on unless the file says otherwise
 void Load(const void* table) {
