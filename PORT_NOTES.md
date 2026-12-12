@@ -486,6 +486,15 @@ draft can become `sdk/xdk/5120/layout.toml`; DSOUND and XPP match 4831.
   folder would win over modern_buttons' 580cbc930c7d23a5), under 32 px. Each texture is wrapped with its opposite
   edges (1/16 of the side) before and cut after, so tiling walls have no seam (edge difference measured about the
   same as inside); alpha upscaled alone as grey. 146 textures in 45 s on an RX 9070 XT, 149 MB.
+- Whole game without playing it: tools/extract_pak_textures.py reads the paks on the disc image. A pak: header
+  (0x00052020, string table size, 0, size, 0x8000, count), a u32 offset table into the string table, the string
+  table, a folder table, then resources one after another, each u32 1, u32 its own offset, u32 size, u32 size,
+  u32 0, u32 name length, name; the next at offset + size. In a .mtx resource a texture is name fields, then u32
+  width, height, 0, 0, level 0 size, 8, format (0x41 DXT1, 0x45 DXT5, no others on the USA disc), 1, the data and
+  its mipmaps. Key = Hash(level 0, Hash({Xbox format 0x0C / 0x0F, w, h})): 43 of res_m01_srilanka_01's match the
+  game's own dumps and decode within 1/255 of them. 85,731 textures in the 67 paks, 10,861 different, 4,399 of
+  32 px and up; the dumps' P8 lightmaps are not in the paks. Upscaled: about 1.9 GB of PNG. The player's
+  replacement folder, not the repo: the images are the game's.
 
 ## Turkish translation (2026-12-12)
 

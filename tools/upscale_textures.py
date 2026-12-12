@@ -54,6 +54,7 @@ def main():
     ap.add_argument('--scale', type=int, default=4)
     ap.add_argument('--max', type=int, default=2048, help='longest side of a result')
     ap.add_argument('--force', action='store_true')
+    ap.add_argument('--batch', type=int, default=200, help='textures per Real-ESRGAN run')
     a = ap.parse_args()
     if not os.path.isfile(a.esrgan):
         sys.exit('no Real-ESRGAN at ' + a.esrgan)
@@ -91,7 +92,16 @@ def main():
     if not todo:
         return
 
-    tmp = tempfile.mkdtemp(prefix='upscale_')
+    # in batches, the work files beside the results (a whole game is a few GB of them)
+    for at in range(0, len(todo), a.batch):
+        batch = todo[at:at + a.batch]
+        upscale(a, batch)
+        print('%d / %d' % (at + len(batch), len(todo)), flush=True)
+    print('made %d in %s' % (len(todo), a.out))
+
+
+def upscale(a, todo):
+    tmp = tempfile.mkdtemp(prefix='upscale_', dir=os.path.dirname(os.path.abspath(a.out)))
     try:
         src, dst = os.path.join(tmp, 'in'), os.path.join(tmp, 'out')
         os.makedirs(src)
@@ -122,10 +132,8 @@ def main():
                 f = a.max / max(rgb.size)
                 rgb = rgb.resize((max(1, round(rgb.width * f)), max(1, round(rgb.height * f))), Image.LANCZOS)
             rgb.save(os.path.join(a.out, name))
-        print('made %d in %s' % (len(todo), a.out))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-
 
 if __name__ == '__main__':
     main()
