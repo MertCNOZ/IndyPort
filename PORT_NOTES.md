@@ -478,6 +478,15 @@ draft can become `sdk/xdk/5120/layout.toml`; DSOUND and XPP match 4831.
   over Z:, so each language past English has its own folder: hdd/Z_EU_fr, _de, _es, _it. Checked: French menus and
   hints after a first start's install.
 
+## Upscaled textures, a test (2026-12-12)
+
+- tools/upscale_textures.py: Real-ESRGAN (realesrgan-ncnn-vulkan 20220424, model realesrgan-x4plus, in out\realesrgan,
+  not in the repo) over textures\dumps into textures\replacement, x4, longest side at most 2048. Skips P8 (all of
+  this game's P8 dumps are lightmaps and shadow blobs), the font keys, keys a built-in pack replaces (the player's
+  folder would win over modern_buttons' 580cbc930c7d23a5), under 32 px. Each texture is wrapped with its opposite
+  edges (1/16 of the side) before and cut after, so tiling walls have no seam (edge difference measured about the
+  same as inside); alpha upscaled alone as grey. 146 textures in 45 s on an RX 9070 XT, 149 MB.
+
 ## Turkish translation (2026-12-12)
 
 - Setting `translation` = "tr" (launcher Game page, "Türkçe", both releases; it sets game_language to English). The
