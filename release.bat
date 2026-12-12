@@ -29,4 +29,4 @@ rem exe it starts
 del /q "%OUT%\compiler\*.dll" 2>nul
 for %%f in (msvcp140 vcruntime140) do copy /y "%VCRUNTIME%\%%f.dll" "%OUT%\compiler\" >nul
 rem the compiler folder without its work folder: no game code goes in the zip, the first start builds it
-"%SEVENZIP%" a "IndyPort.zip" ".\%OUT%\%GAME_EXE%.exe" ".\%OUT%\%GAME_EXE%_EU.exe" ".\%OUT%\IndyPort.exe" ".\%OUT%\release\textures" ".\%OUT%\release\assets" ".\%OUT%\compiler" .\README.md "%SDK%\THIRD_PARTY.txt" "%VCRUNTIME%\msvcp140.dll" "%VCRUNTIME%\vcruntime140.dll" "%VCRUNTIME%\vcruntime140_1.dll" -xr!work
+"%SEVENZIP%" a "IndyPort.zip" ".\%OUT%\%GAME_EXE%.exe" ".\%OUT%\%GAME_EXE%_EU.exe" ".\%OUT%\IndyPort.exe" ".\%OUT%\release\textures" ".\%OUT%\release\assets" ".\%OUT%\translations" ".\%OUT%\compiler" .\README.md "%SDK%\THIRD_PARTY.txt" "%VCRUNTIME%\msvcp140.dll" "%VCRUNTIME%\vcruntime140.dll" "%VCRUNTIME%\vcruntime140_1.dll" -xr!work

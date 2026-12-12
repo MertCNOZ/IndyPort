@@ -81,6 +81,9 @@ Both Xbox releases run: the USA disc and the Europe (PAL) disc, *Indiana Jones a
 - **Sharper movies**: the game's 640 x 480 videos are scaled with a sharper filter.
 - Texture packs: images in `textures\replacement` replace the game's textures; the game's textures can be dumped
   to make them.
+- Sharper textures with AI (scripts in this repository): `tools/extract_pak_textures.py` takes every texture from your game's level archives and
+  `tools/upscale_textures.py` upscales them 4x with [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN)
+  (realesrgan-ncnn-vulkan) into `textures\replacement`. It needs Python with Pillow; the images stay on your PC.
 
 ### Controls
 - Xbox, PlayStation and Switch controllers, with hot plugging and rumble.
