@@ -43,6 +43,7 @@ void MenuFonts(void* hwnd);
 void MenuDraw();
 extern std::string g_translation;  // translation.cpp
 std::string Overlay(const std::string& device, const std::string& host);
+std::shared_ptr<const app::ReadPatch> ReadPatch(const std::string& device, const std::string& host);
 
 // the settings file's extra keys: the gamepad mapping, and the modern button icons on unless the file says otherwise
 void Load(const void* table) {
@@ -146,4 +147,5 @@ const app::GameInfo app::kGame = {
     .handovers = {{"4e93d98cf3a67b4865c61dcaf3833912a698ab5e", L"IndyET_EU"}},  // Europe
 #endif
     .overlay = game::Overlay,  // the translation setting: the game's text files and font in the translation
+    .read_patch = game::ReadPatch,  // and the font's new letters inside the level archives
 };

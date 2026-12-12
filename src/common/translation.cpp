@@ -24,6 +24,8 @@
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
+#include <functional>
+#include <memory>
 #include <fstream>
 #include <map>
 #include <mutex>
@@ -463,7 +465,54 @@ std::string MadeFont(const fs::path& dir, const std::string& device, const std::
     return out.string();
 }
 
+// the font inside a level's archive (pak\\res_*.pak, each holds a copy of interfc\\indy.mbf): the bytes the patch
+// changes, as spans of the file
+std::shared_ptr<const app::ReadPatch> MakePakPatch(const std::string& device, const std::string& host) {
+    std::vector<uint8_t> data;
+    if (host.empty() ? !kernel::ReadGameFile(device, data) : !ReadAll(host, data)) return nullptr;
+    const uint8_t* name = reinterpret_cast<const uint8_t*>(kFontName);
+    auto at = std::search(data.begin(), data.end(), std::boyer_moore_horspool_searcher(name, name + sizeof(kFontName)));
+    if (at == data.end()) return nullptr;
+    // the five sizes follow each other, 1.5 MB in all
+    size_t from = size_t(at - data.begin()), to = std::min(data.size(), from + (4u << 20));
+    std::vector<uint8_t> font(data.begin() + from, data.begin() + to);
+    if (!PatchFont(font)) {
+        LOGR("translation: the font in %s is not the one this knows, left as it is", device.c_str());
+        return nullptr;
+    }
+    auto patch = std::make_shared<app::ReadPatch>();
+    for (size_t i = 0; i < font.size();) {
+        if (font[i] == data[from + i]) {
+            i++;
+            continue;
+        }
+        size_t e = i + 1, same = 0;  // a span runs on over short stretches of unchanged bytes
+        for (size_t j = e; j < font.size() && same < 32; j++) {
+            if (font[j] != data[from + j]) e = j + 1, same = 0;
+            else same++;
+        }
+        patch->push_back({from + i, std::vector<uint8_t>(font.begin() + i, font.begin() + e)});
+        i = e;
+    }
+    size_t bytes = 0;
+    for (auto& sp : *patch) bytes += sp.second.size();
+    LOGR("translation: the font in %s, %zu bytes in %zu places", device.c_str(), bytes, patch->size());
+    return patch;
+}
+
 }  // namespace
+
+// GameInfo::read_patch: the font's new letters in the archives the game reads it from
+std::shared_ptr<const app::ReadPatch> ReadPatch(const std::string& device, const std::string& host) {
+    if (g_translation != "tr") return nullptr;
+    std::string rel = GamePath(device);
+    if (rel.size() < 4 || rel.compare(0, 4, "pak\\") != 0 || rel.compare(rel.size() - 4, 4, ".pak") != 0) return nullptr;
+    std::lock_guard l(g_lock);
+    static std::map<std::string, std::shared_ptr<const app::ReadPatch>> made;  // one per archive and run
+    auto it = made.find(rel);
+    if (it == made.end()) it = made.emplace(rel, MakePakPatch(device, host)).first;
+    return it->second;
+}
 
 // GameInfo::overlay: the file the game reads in place of one on the disc or the Z: cache
 std::string Overlay(const std::string& device, const std::string& host) {

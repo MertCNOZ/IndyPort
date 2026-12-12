@@ -491,9 +491,16 @@ draft can become `sdk/xdk/5120/layout.toml`; DSOUND and XPP match 4831.
   path under its device with links followed (\Device\CdRom0\..., \Device\Harddisk0\Partition5\... for Z:).
   src/common/translation.cpp: for a path on D: or Z:, translations\tr\<path> (UTF-8 in the repo) is encoded once
   into hdd\translation\2\tr\text\<path> and read from there.
-- The text is read from Z: (the game copies it there), but the font is read from the disc: the first test showed
-  the text right and the letters as Latin-1's Ý Þ Ð ý þ ð, the font file never overlaid. The patched font is
-  hdd\translation\2\tr\font\<FNV-1a of the original>\indy.mbf, one per font file (USA and Europe differ).
+- The text is read from Z: (the game copies it there from install.dat), but the font is not read from
+  interfc\indy.mbf at all: the tests showed the text right and the letters as Latin-1's Ý Þ Ð ý þ ð. Every
+  archive on the disc, pak\res_null.pak (menus) and the 66 pak\res_m*.pak (levels), holds its own copy of the
+  file (entry "interfc\indy.mbf", same textures and glyph table byte for byte), and the game reads it from there
+  ("%s\indy.mbf" with "Interfc", 0x5FB784, read through the game's archive layer). A patched 30 MB copy of each
+  archive would be 2 GB, so the SDK has GameInfo::read_patch(device, host): {offset, bytes} spans laid over what
+  NtReadFile / NtReadFileScatter read from a file opened to read (disc or host). translation.cpp finds the font in
+  an archive (first "BankGothic Lt BT\0", the next 4 MB), patches that copy and keeps the changed bytes: 20 KB in
+  67 spans, made once per archive and run (0.17 s). Checked offline: the patched res_null.pak's fonts are the
+  checked indy.mbf's, nothing else changes. The indy.mbf overlay stays for the copy on Z:.
 - Font: interfc\indy.mbf has five sizes of BankGothic Lt BT ("BankGothic Lt BT\0", height i32, ..., at +20 width,
   height, DXT5 size; data at +32; at data + size + 12 a table of 255 glyphs from character 1, 24 bytes: u0 v0 u1 v1
   floats, three int16 metrics). Same textures in both releases (keys 32e55458f7625521, cbea35c4c8d7f69c,
