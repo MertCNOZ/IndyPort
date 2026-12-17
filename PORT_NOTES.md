@@ -478,6 +478,17 @@ draft can become `sdk/xdk/5120/layout.toml`; DSOUND and XPP match 4831.
   over Z:, so each language past English has its own folder: hdd/Z_EU_fr, _de, _es, _it. Checked: French menus and
   hints after a first start's install.
 
+## HUD: the advanced canteen, the death fade (2026-12-17)
+
+- The advanced canteen's gauge is one piece from about 15% to 37% of the width, past the 30% corner rule, so it
+  stayed in the middle while the health gauge moved out. A corner piece is now also one that starts in the outer
+  20% and ends within 45% (mirrored on the right); the old rule stays for the rest (the item wheel's side rings at
+  about 31% and 69%).
+- The fade on death covered only the 4:3 middle (user's report): taken to be drawn in pieces each under 90% of the
+  width, so they were narrowed like HUD pieces. A screen piece with no texture (or reading a render target) that
+  reaches the left or right edge and is 40% of the height or more is now a cover and stays at full width. Not
+  seen: both left for the user's test.
+
 ## Upscaled textures, a test (2026-12-12)
 
 - tools/upscale_textures.py: Real-ESRGAN (realesrgan-ncnn-vulkan 20220424, model realesrgan-x4plus, in out\realesrgan,
