@@ -636,6 +636,11 @@ draft can become `sdk/xdk/5120/layout.toml`; DSOUND and XPP match 4831.
 - Skip intro: not done. The logo movies are not opened through NtCreateFile/NtOpenFile (no open in the log while
   they play), so there is no file to hide; they can be skipped with a button press anyway.
 
+- 2026-12-25, the user's screenshot: the advanced canteen's water moved to the side, its frame did not. The frame
+  (h_waterbig_txr in interfc\hud.mtx, set up at 0x299AC4..0x299B6C) is a 256 x 32 picture at x 50, y 73, clear past its
+  right end, so the piece spans 50 to 306 of 640: 47.8%, over the 45% limit. h_healthbarbig_txr (the larger health
+  gauge) is the same size and place. The limit is now half the width.
+
 ## 5.1 surround (2026-12-25)
 
 - Issue: "the port is stereo only, the Xbox had 5.1". Right for the effects: every world sound (0x7B1E0) is a 3D
