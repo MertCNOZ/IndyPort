@@ -635,3 +635,35 @@ draft can become `sdk/xdk/5120/layout.toml`; DSOUND and XPP match 4831.
 - fxaa (default off): classic PC FXAA in the final blit (kBlitHlsl, opts2.y), before the sharpening.
 - Skip intro: not done. The logo movies are not opened through NtCreateFile/NtOpenFile (no open in the log while
   they play), so there is no file to hide; they can be skipped with a button press anyway.
+
+## 5.1 surround (2026-12-25)
+
+- Issue: "the port is stereo only, the Xbox had 5.1". Right for the effects: every world sound (0x7B1E0) is a 3D
+  buffer with six mix bins, table 0x621C50: 6, 8, 7, 9 (crosstalk front left, back left, front right, back right),
+  2 (centre) and 10 (I3DL2 reverb send). Nothing is sent to the LFE. Music streams (0x7CB5C) and the movie player
+  (0x31A473) give no mix bins, so DirectSound's default: front left and right. All 139 WMA files and the 12 WMV files
+  with real sound are 2 channel 44.1 kHz; the 66 cinematics have a mono 8 kHz track.
+- The game never looks at the console's audio setting: XGetAudioFlags (0x48C66E) has one caller, DSOUND's own start
+  (0x4B0FC8). DSOUND turns it into one "surround" byte (0x4B35D5, 0x4B3AF8: speaker config 2 or the AC3 bit 0x10000,
+  headphones off), which its 3D pass reads. The runtime's DSOUND was written for a stereo console: that byte off, the
+  back crosstalk pair silent, and the six speaker bins folded to two at the end.
+- With the byte on (0x4B24FF): back share r = clamp((1 - |el|/90) (|az|/90 - 1) + 0.5, 0, 1); when s = distance x the
+  voice's x the listener's distance factor is below 0.5, r = 0.5 (1 + (r - 0.5) s). Levels are 1000 log10(1 - r) mB on
+  the front crosstalk pair and the centre and 1000 log10(r) on the back pair, so they share the power. BackShare in
+  dsound.cpp.
+- This game sets both distance factors to FLT_MIN (0x7C2AA, 0x7C176), so s is 0 and r is always 0.5: on a surround
+  Xbox every effect plays at -3 dB from the front and from the back pair wherever it is, and only the centre (front, within
+  45 degrees, ShareCentre) and the ears' delay tell its direction. Kept as the console does it. Making the back
+  speakers follow the direction means a distance factor of 1 in BackShare (a change from the original).
+- Still missing, in stereo as well: the voice processor's HRTF filter (31 taps an ear, table 0x4B9B90, sign and
+  magnitude bytes, index 0x4CB150). The runtime only applies its delay, so left and right differ little in level.
+- Output: audio/xaudio2.cpp mixes 5.1 when the device has back or side speakers (its channel mask), else stereo.
+  Setting audio_output 0 auto, 1 stereo, 2 5.1; IndyPort Game page, Sound output. The matrix to the device is ours: the
+  back pair on back or side speakers (both at -3 dB on 7.1), a missing centre or back pair folded to the front at -3 dB.
+  A headset whose driver reports 7.1 gets 5.1. The choice is made once, at the game's start.
+- Checked without 5.1 speakers and without running the game: dsound.cpp and dsp_image.cpp built into a test that makes
+  the game's own calls with its dsstdfx.bin. The stereo mix is bit for bit the one from before; in 5.1 a sound on the right
+  has back = front, one ahead has the centre, the reverb tail is in all four corners, music is in the front pair only.
+  XAudio2 opened on an 8 channel device in all three settings. Not checked: by ear, or in the game itself.
+- XBE_AUDIO_DUMP writes the mix's own channel count (6 in 5.1); tools/audio_check.py lists each channel. Log line
+  `audio: 5.1 mix, the device has 8 channels (speakers 63F)`.

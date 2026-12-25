@@ -15,3 +15,5 @@ git -C sdk apply ../sdk-patches/0001-xdk5120-layout-guest-affinity-f3-depth.patc
 - `runtime/xdk/d3d8.cpp`: `XBE_TRACE_VS=<hex>` logs who sets that vertex shader. Debugging aid.
 - `runtime/xdk/d3d8.cpp`: `XBE_TRACE_UP`, `XBE_TRACE_ORIGIN` (`cap`: every draw of a captured frame) trace draws with the guest
   stack. Debugging aid.
+- `runtime/xdk/dsound.cpp`, `runtime/audio/`: 5.1 output: DirectSound's surround 3D pass (the back pair's share of a voice,
+  the distance factors), a six channel mix, XAudio2 with the device's speakers, the `audio_output` setting.

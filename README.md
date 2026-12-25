@@ -85,6 +85,11 @@ Both Xbox releases run: the USA disc and the Europe (PAL) disc, *Indiana Jones a
   `tools/upscale_textures.py` upscales them 4x with [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN)
   (realesrgan-ncnn-vulkan) into `textures\replacement`. It needs Python with Pillow; the images stay on your PC.
 
+### Sound
+- **5.1 surround**: on speakers or a headset set to surround in Windows the game's effects and their echo also play
+  from the centre and rear speakers, as on an Xbox set to surround. Stereo devices get the stereo mix (Game, Sound
+  output). Music and movies are stereo on the disc.
+
 ### Controls
 - Xbox, PlayStation and Switch controllers, with hot plugging and rumble.
 - Remap every button of the game's controller in IndyPort, with a reset to defaults.

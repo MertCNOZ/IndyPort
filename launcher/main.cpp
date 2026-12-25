@@ -396,6 +396,7 @@ struct Settings {
     bool show_fps = false;
     bool ui_upscale = true;
     bool video_filter = true;
+    int audio_output = 0;  // 0 follows the output device, 1 stereo, 2 5.1
     std::string game_path;
     std::string texture_packs = "modern_buttons";  // built-in packs; modern_buttons: the modern Xbox icons
     std::array<int, 16> pad_map = kDefaultPadMap;
@@ -444,6 +445,7 @@ Settings LoadSettings() {
         s.show_fps = t["show_fps"].value_or(false);
         s.ui_upscale = t["ui_upscale"].value_or(true);
         s.video_filter = t["video_filter"].value_or(true);
+        s.audio_output = std::clamp(int(t["audio_output"].value_or(int64_t(0))), 0, 2);
         s.game_path = t["game_path"].value_or(std::string());
         s.texture_packs = t["texture_packs"].value_or(s.texture_packs);
         s.language = t["language"].value_or(s.language);
@@ -513,6 +515,7 @@ void SaveSettings(const Settings& s) {
     t.insert_or_assign("show_fps", s.show_fps);
     t.insert_or_assign("ui_upscale", s.ui_upscale);
     t.insert_or_assign("video_filter", s.video_filter);
+    t.insert_or_assign("audio_output", int64_t(s.audio_output));
     t.insert_or_assign("game_path", s.game_path);
     t.insert_or_assign("texture_packs", s.texture_packs);
     t.insert_or_assign("language", s.language);
@@ -1064,6 +1067,13 @@ void PageGame(Ui& ui) {
                 : "The language of the game's text. Turkish is a translation of the text: menus, subtitles, tips and "
                   "objectives in Turkish, the speech in English.");
     }
+
+    Heading("SOUND");
+    Row("Sound output");
+    Combo("##audio", &ui.s.audio_output, {"Automatic", "Stereo", "5.1 surround"});
+    Desc("Automatic plays 5.1 when your speakers or headset are set to surround in Windows, and stereo otherwise. In 5.1 "
+         "the effects and their echo also come from the centre and rear speakers, as on an Xbox set to surround; music "
+         "and movies are recorded in stereo. Applied when the game starts.");
 
     Heading("FOLDERS");
     Row("Port folder");

@@ -1,5 +1,24 @@
+diff --git a/harness/null_audio.cpp b/harness/null_audio.cpp
+index bad147e..5d9eebc 100644
+--- a/harness/null_audio.cpp
++++ b/harness/null_audio.cpp
+@@ -7,11 +7,11 @@
+ 
+ namespace audio {
+ 
+-void StartOutput(std::function<void(float*, uint32_t)> render) {
++void StartOutput(std::function<void(float*, uint32_t, uint32_t)> render) {
+     std::thread([render] {
+-        std::vector<float> b(kRate / 100 * 2);
++        std::vector<float> b(kRate / 100 * kStereo);
+         for (;;) {
+-            render(b.data(), kRate / 100);
++            render(b.data(), kRate / 100, kStereo);
+             std::this_thread::sleep_for(std::chrono::milliseconds(10));
+         }
+     }).detach();
 diff --git a/runtime/app/app.h b/runtime/app/app.h
-index 229e2fa..e814077 100644
+index 229e2fa..276419e 100644
 --- a/runtime/app/app.h
 +++ b/runtime/app/app.h
 @@ -1,6 +1,7 @@
@@ -10,7 +29,7 @@ index 229e2fa..e814077 100644
  #include <mutex>
  #include <string>
  #include <utility>
-@@ -22,14 +23,30 @@ struct Settings {
+@@ -22,14 +23,31 @@ struct Settings {
      uint32_t render_percent = 100;   // of the output height
      uint32_t fps_cap = 60;           // 0 unlimited, kFpsCapRefresh the monitor's refresh rate
      bool vsync = true;
@@ -28,6 +47,7 @@ index 229e2fa..e814077 100644
 +    uint32_t sharpen = 40;             // 0-100: contrast adaptive sharpening of the final picture
 +    bool video_filter = true;          // movies scaled up with a Catmull-Rom filter instead of bilinear
 +    bool ui_upscale = true;            // sharper fonts, menus and HUD: screen space textures upscaled (gpu/ui_upscale.h)
++    uint32_t audio_output = 0;         // 0 follows the output device, 1 stereo, 2 5.1 (folded down on fewer speakers)
 +    std::string texture_packs;         // built-in packs in textures\packs\ beside the exe, comma separated
      std::string join_ip;                   // co-op: a host past the LAN the system link search also asks
 +    std::string game_path;                 // the game's disc image (.iso) or its folder, UTF-8; empty: assets
@@ -42,7 +62,7 @@ index 229e2fa..e814077 100644
  void Load();
  void Save();
  void LogSettings();  // every setting, as the settings file has them
-@@ -43,10 +60,15 @@ Mode Output();
+@@ -43,10 +61,15 @@ Mode Output();
  float RenderScale(uint32_t guest_height);
  // the output is 3:2 or wider: the console reports a widescreen TV and the frame is shown 16:9, else 4:3 as on a 4:3 TV
  bool Widescreen();
@@ -60,7 +80,7 @@ index 229e2fa..e814077 100644
  struct GameFiles {
      std::filesystem::path dir;
      std::vector<uint8_t> xbe;
-@@ -77,6 +99,9 @@ struct Option {  // a setting in the settings file, flag or value
+@@ -77,6 +100,9 @@ struct Option {  // a setting in the settings file, flag or value
      bool* flag;
      uint32_t* value;
  };
@@ -70,7 +90,7 @@ index 229e2fa..e814077 100644
  struct GameInfo {
      const wchar_t* title;        // window and splash
      const wchar_t* short_title;  // message boxes
-@@ -100,9 +125,29 @@ struct GameInfo {
+@@ -100,9 +126,29 @@ struct GameInfo {
      void (*rumble)(int port, uint16_t& left, uint16_t& right);
      // xbe file name, SHA-1: other releases the executable runs, each from its own [xbe] named config
      std::vector<std::pair<const char*, const char*>> releases;
@@ -312,16 +332,17 @@ index e36f7ac..9a07980 100644
  }
  
 diff --git a/runtime/app/settings.cpp b/runtime/app/settings.cpp
-index 075b3b7..bf19791 100644
+index 075b3b7..d64a08a 100644
 --- a/runtime/app/settings.cpp
 +++ b/runtime/app/settings.cpp
-@@ -54,6 +54,18 @@ void Load() {
+@@ -54,6 +54,19 @@ void Load() {
      s.dump_textures = t["dump_textures"].value_or(s.dump_textures);
      s.texture_dump_format = std::min(t["texture_dump_format"].value_or(s.texture_dump_format), 1u);
      s.join_ip = t["join_ip"].value_or(s.join_ip);
 +    s.texture_packs = t["texture_packs"].value_or(s.texture_packs);
 +    s.ui_upscale = t["ui_upscale"].value_or(s.ui_upscale);
 +    s.video_filter = t["video_filter"].value_or(s.video_filter);
++    s.audio_output = std::min(t["audio_output"].value_or(s.audio_output), 2u);
 +    s.sharpen = std::min(t["sharpen"].value_or(s.sharpen), 100u);
 +    s.aspect = std::min(t["aspect"].value_or(s.aspect), 2u);
 +    s.full_width = t["full_width"].value_or(s.full_width);
@@ -334,7 +355,7 @@ index 075b3b7..bf19791 100644
      for (const Option& o : kGame.options) {
          if (o.flag) *o.flag = t[o.key].value_or(*o.flag);
          else *o.value = t[o.key].value_or(*o.value);
-@@ -75,7 +87,19 @@ toml::table Table() {
+@@ -75,7 +88,20 @@ toml::table Table() {
                    {"custom_textures", s.custom_textures},
                    {"dump_textures", s.dump_textures},
                    {"texture_dump_format", int64_t(s.texture_dump_format)},
@@ -344,6 +365,7 @@ index 075b3b7..bf19791 100644
 +                  {"texture_packs", s.texture_packs},
 +                  {"ui_upscale", s.ui_upscale},
 +                  {"video_filter", s.video_filter},
++                  {"audio_output", int64_t(s.audio_output)},
 +                  {"sharpen", int64_t(s.sharpen)},
 +                  {"aspect", int64_t(s.aspect)},
 +                  {"full_width", s.full_width},
@@ -355,7 +377,7 @@ index 075b3b7..bf19791 100644
      for (const Option& o : kGame.options) {
          if (o.flag) t.insert(o.key, *o.flag);
          else t.insert(o.key, int64_t(*o.value));
-@@ -86,9 +110,16 @@ toml::table Table() {
+@@ -86,9 +112,16 @@ toml::table Table() {
  
  }  // namespace
  
@@ -373,7 +395,7 @@ index 075b3b7..bf19791 100644
  }
  
  void LogSettings() {
-@@ -118,6 +149,7 @@ Mode Output() {
+@@ -118,6 +151,7 @@ Mode Output() {
  }
  
  bool Widescreen() {
@@ -381,7 +403,7 @@ index 075b3b7..bf19791 100644
      // asked per frame and per HUD quad: the desktop mode lookup only runs when the resolution setting changes
      static std::atomic<uint64_t> key{~0ull};
      static std::atomic<bool> wide{true};
-@@ -130,6 +162,19 @@ bool Widescreen() {
+@@ -130,6 +164,19 @@ bool Widescreen() {
      return wide;
  }
  
@@ -401,30 +423,57 @@ index 075b3b7..bf19791 100644
  // Output for every frame: the desktop mode lookup reads the registry, so it runs again only when the resolution
  // setting or the window's monitor changes
  Mode CachedOutput() {
+diff --git a/runtime/audio/audio.h b/runtime/audio/audio.h
+index 6daa1dd..6de41b8 100644
+--- a/runtime/audio/audio.h
++++ b/runtime/audio/audio.h
+@@ -6,7 +6,11 @@ namespace audio {
+ 
+ constexpr uint32_t kRate = 48000;
+ 
+-// the platform output pulls interleaved stereo float frames from render
+-void StartOutput(std::function<void(float* out, uint32_t frames)> render);
++constexpr uint32_t kStereo = 2;
++constexpr uint32_t kSurround = 6;  // 5.1: front left, front right, centre, sub, back left, back right
++
++// the platform output pulls interleaved float frames from render, of kStereo or kSurround channels: the same count in
++// every call, chosen from the output device and the audio_output setting
++void StartOutput(std::function<void(float* out, uint32_t frames, uint32_t channels)> render);
+ 
+ }  // namespace audio
 diff --git a/runtime/audio/xaudio2.cpp b/runtime/audio/xaudio2.cpp
-index f95ebf5..c00e839 100644
+index f95ebf5..de47d6c 100644
 --- a/runtime/audio/xaudio2.cpp
 +++ b/runtime/audio/xaudio2.cpp
-@@ -8,6 +8,9 @@
+@@ -7,59 +7,177 @@
+ #endif
  #include <windows.h>
  #include <xaudio2.h>
++#include <ks.h>
++#include <ksmedia.h>
  
++#include <algorithm>
++#include <bit>
 +#include <cstdio>
 +#include <cstdlib>
 +#include <string>
  #include <thread>
  #include <vector>
  
-@@ -16,6 +19,43 @@
++#include "app/app.h"
+ #include "audio/audio.h"
+ #include "core/log.h"
  
  namespace audio {
  
+-void StartOutput(std::function<void(float*, uint32_t)> render) {
 +namespace {
-+// XBE_AUDIO_DUMP=<file.wav>: everything sent to the speakers, 48 kHz stereo float, for checking the sound offline
++// XBE_AUDIO_DUMP=<file.wav>: everything the mixer plays, 48 kHz float, stereo or 5.1, for checking the sound offline
 +struct Dump {
 +    FILE* f = nullptr;
 +    uint32_t bytes = 0;
-+    Dump() {
++    uint32_t channels;
++    explicit Dump(uint32_t n) : channels(n) {
 +        if (const char* path = std::getenv("XBE_AUDIO_DUMP")) {
 +            // one file a process: a title that relaunches itself does not overwrite its predecessor's
 +            std::string name = path;
@@ -440,30 +489,127 @@ index f95ebf5..c00e839 100644
 +        auto u16 = [&](uint16_t v) { std::fwrite(&v, 2, 1, f); };
 +        std::fseek(f, 0, SEEK_SET);
 +        std::fwrite("RIFF", 1, 4, f), u32(36 + bytes), std::fwrite("WAVEfmt ", 1, 8, f), u32(16);
-+        u16(3), u16(2), u32(kRate), u32(kRate * 8), u16(8), u16(32);
++        u16(3), u16(uint16_t(channels)), u32(kRate), u32(kRate * channels * 4), u16(uint16_t(channels * 4)), u16(32);
 +        std::fwrite("data", 1, 4, f), u32(bytes);
 +        std::fseek(f, 0, SEEK_END);
 +    }
 +    void Write(const float* b, uint32_t frames) {
 +        if (!f) return;
-+        std::fwrite(b, 8, frames, f);
-+        bytes += frames * 8;
-+        if (bytes % (kRate * 8) < frames * 8) {  // about once a second the sizes are right, the file stays readable
++        std::fwrite(b, channels * 4, frames, f);
++        bytes += frames * channels * 4;
++        if (bytes % (kRate * channels * 4) < frames * channels * 4) {  // about once a second the sizes are right, the file stays readable
 +            Header();
 +            std::fflush(f);
 +        }
 +    }
 +};
++
++constexpr DWORD kBackSpeakers = SPEAKER_BACK_LEFT | SPEAKER_BACK_RIGHT;
++constexpr DWORD kSideSpeakers = SPEAKER_SIDE_LEFT | SPEAKER_SIDE_RIGHT;
++
++// the speakers behind the device's channels, in channel order; a driver that names none has the usual ones
++DWORD SpeakersOf(DWORD mask, uint32_t channels) {
++    if (mask && uint32_t(std::popcount(mask)) == channels) return mask;
++    if (channels == 8) return KSAUDIO_SPEAKER_7POINT1_SURROUND;
++    if (channels == 6) return KSAUDIO_SPEAKER_5POINT1;
++    if (channels == 4) return KSAUDIO_SPEAKER_QUAD;
++    return KSAUDIO_SPEAKER_STEREO;
++}
++
++// The 5.1 mix on the device's speakers, a level for each of the mix's channels on each of the device's: the back pair
++// on the back or the side speakers (shared on 7.1), what the device has no speaker for on the front pair at -3 dB as
++// the stereo mix folds it, the sub only on a sub.
++std::vector<float> SurroundMatrix(DWORD speakers, uint32_t channels) {
++    constexpr float kHalfPower = 0.707f;
++    enum { kLeft, kRight, kCentre, kSub, kBackLeft, kBackRight };
++    std::vector<float> m(size_t(channels) * kSurround);
++    bool back = (speakers & kBackSpeakers) == kBackSpeakers;
++    bool side = (speakers & kSideSpeakers) == kSideSpeakers;
++    float rear = back && side ? kHalfPower : 1.0f;
++    uint32_t channel = 0;
++    for (DWORD bit = 1; bit && channel < channels; bit <<= 1) {
++        if (!(speakers & bit)) continue;
++        float* from = &m[size_t(channel++) * kSurround];
++        switch (bit) {
++            case SPEAKER_FRONT_LEFT:
++            case SPEAKER_FRONT_RIGHT: {
++                bool left = bit == SPEAKER_FRONT_LEFT;
++                from[left ? kLeft : kRight] = 1;
++                if (!(speakers & SPEAKER_FRONT_CENTER)) from[kCentre] = kHalfPower;
++                if (!back && !side) from[left ? kBackLeft : kBackRight] = kHalfPower;
++                break;
++            }
++            case SPEAKER_FRONT_CENTER: from[kCentre] = 1; break;
++            case SPEAKER_LOW_FREQUENCY: from[kSub] = 1; break;
++            case SPEAKER_BACK_LEFT:
++            case SPEAKER_SIDE_LEFT: from[kBackLeft] = rear; break;
++            case SPEAKER_BACK_RIGHT:
++            case SPEAKER_SIDE_RIGHT: from[kBackRight] = rear; break;
++            default: break;
++        }
++    }
++    return m;
++}
++
++// the mix the player gets: 5.1 on a device with speakers behind or beside, unless the setting says which
++bool WantsSurround(DWORD speakers) {
++    switch (app::Get().audio_output) {
++        case 1: return false;
++        case 2: return speakers != SPEAKER_FRONT_CENTER;  // not on a single speaker
++        default: return (speakers & kBackSpeakers) == kBackSpeakers || (speakers & kSideSpeakers) == kSideSpeakers;
++    }
++}
 +}  // namespace
 +
- void StartOutput(std::function<void(float*, uint32_t)> render) {
++void StartOutput(std::function<void(float*, uint32_t, uint32_t)> render) {
      std::thread([render] {
          CoInitializeEx(nullptr, COINIT_MULTITHREADED);
-@@ -44,13 +84,14 @@ void StartOutput(std::function<void(float*, uint32_t)> render) {
+         IXAudio2* xa = nullptr;
+         IXAudio2MasteringVoice* master = nullptr;
+         IXAudio2SourceVoice* voice = nullptr;
++        HRESULT hr = XAudio2Create(&xa, 0, XAUDIO2_DEFAULT_PROCESSOR);
++        if (SUCCEEDED(hr)) hr = xa->CreateMasteringVoice(&master);
++        XAUDIO2_VOICE_DETAILS device{};
++        DWORD speakers = 0;
++        if (SUCCEEDED(hr)) {
++            master->GetVoiceDetails(&device);
++            master->GetChannelMask(&speakers);
++            speakers = SpeakersOf(speakers, device.InputChannels);
++        }
++        const uint32_t channels = WantsSurround(speakers) ? kSurround : kStereo;
+         WAVEFORMATEX wf{};
+         wf.wFormatTag = WAVE_FORMAT_IEEE_FLOAT;
+-        wf.nChannels = 2;
++        wf.nChannels = WORD(channels);
+         wf.nSamplesPerSec = kRate;
+         wf.wBitsPerSample = 32;
+-        wf.nBlockAlign = 8;
+-        wf.nAvgBytesPerSec = kRate * 8;
+-        HRESULT hr = XAudio2Create(&xa, 0, XAUDIO2_DEFAULT_PROCESSOR);
+-        if (SUCCEEDED(hr)) hr = xa->CreateMasteringVoice(&master);
++        wf.nBlockAlign = WORD(channels * 4);
++        wf.nAvgBytesPerSec = kRate * channels * 4;
+         if (SUCCEEDED(hr)) hr = xa->CreateSourceVoice(&voice, &wf);
++        // stereo keeps XAudio2's own matrix
++        if (SUCCEEDED(hr) && channels == kSurround)
++            hr = voice->SetOutputMatrix(master, channels, device.InputChannels,
++                                        SurroundMatrix(speakers, device.InputChannels).data());
+         if (FAILED(hr)) {
+             LOGE("audio: XAudio2 unavailable (%08X), no sound", unsigned(hr));
+             return;
+         }
++        LOGR("audio: %s mix, the device has %u channels (speakers %X)", channels == kSurround ? "5.1" : "stereo",
++             device.InputChannels, unsigned(speakers));
+         voice->Start();
+         constexpr uint32_t kFrames = kRate / 100;
+         constexpr uint32_t kMinQueued = 3;
+         constexpr uint32_t kMaxQueued = 10;
+         // one slot more than can be queued, so the one rendered is never one XAudio2 still reads
          constexpr uint32_t kSlots = kMaxQueued + 1;
-         std::vector<float> bufs(kSlots * kFrames * 2);
+-        std::vector<float> bufs(kSlots * kFrames * 2);
++        std::vector<float> bufs(size_t(kSlots) * kFrames * channels);
          uint32_t depth = kMinQueued;
-+        Dump dump;
++        Dump dump(channels);
          for (uint32_t n = 0;;) {
              XAUDIO2_VOICE_STATE st;
              voice->GetState(&st, XAUDIO2_VOICE_NOSAMPLESPLAYED);
@@ -475,14 +621,19 @@ index f95ebf5..c00e839 100644
              }
              if (st.BuffersQueued >= depth) {
                  Sleep(2);
-@@ -58,6 +99,7 @@ void StartOutput(std::function<void(float*, uint32_t)> render) {
+                 continue;
              }
-             float* b = &bufs[(n % kSlots) * kFrames * 2];
-             render(b, kFrames);
+-            float* b = &bufs[(n % kSlots) * kFrames * 2];
+-            render(b, kFrames);
++            float* b = &bufs[size_t(n % kSlots) * kFrames * channels];
++            render(b, kFrames, channels);
 +            dump.Write(b, kFrames);
              XAUDIO2_BUFFER xb{};
-             xb.AudioBytes = kFrames * 8;
+-            xb.AudioBytes = kFrames * 8;
++            xb.AudioBytes = kFrames * channels * 4;
              xb.pAudioData = reinterpret_cast<const BYTE*>(b);
+             voice->SubmitSourceBuffer(&xb);
+             n++;  // only a submitted buffer takes a slot, XAudio2 still reads the queued ones
 diff --git a/runtime/core/log.cpp b/runtime/core/log.cpp
 index 7e6507d..b72ef2d 100644
 --- a/runtime/core/log.cpp
@@ -2375,10 +2526,56 @@ index a6e65d6..dc06dee 100644
      DrawUp(a[0], a[1], HostPtr(a[3]), a[4], static_cast<const uint16_t*>(HostPtr(a[2])));
      return 0;
 diff --git a/runtime/xdk/dsound.cpp b/runtime/xdk/dsound.cpp
-index d48cc44..18e3d95 100644
+index d48cc44..8ad9ee5 100644
 --- a/runtime/xdk/dsound.cpp
 +++ b/runtime/xdk/dsound.cpp
-@@ -402,10 +402,18 @@ void ShareCentre(Place& at) {
+@@ -163,7 +163,7 @@ struct Voice {
+     std::vector<float> curve;  // rolloff
+     bool is3d = false;
+     uint32_t mode = 0;  // DS3DMODE: 1 head relative, 2 disabled
+-    float p[3] = {}, min_dist = 1, max_dist = 1e9f;
++    float p[3] = {}, min_dist = 1, max_dist = 1e9f, distance_factor = 1;
+     Gains gain = {};  // the last block's gains, the next block ramps from them
+     bool has_gain = false;
+     // a mono 3D voice's interaural delay in samples and its recent samples
+@@ -336,12 +336,16 @@ Gains SlotGains(const Voice& v) {
+     return g;
+ }
+ 
++// the output plays 5.1: the console set to surround, whose 3D pass shares a voice between the front and back pairs
++bool g_surround = false;
++
+ // A 3D voice as the library's 3D pass sees it. Its levels have no left/right term: a mono voice's two ears differ
+ // by the interaural delay, and on a stereo console the back crosstalk pair is silent.
+ struct Place {
+     bool on = false;
+     float att = 1;      // distance, every bin
+     float front = 1;    // crosstalk front pair
++    float back = 0;     // crosstalk back pair
+     float centre = 1;   // centre bin
+     float azimuth = 0;  // degrees, plus to the right
+     float elevation = 0;
+@@ -373,6 +377,19 @@ float Elevation(const float d[3], const float front[3], const float right[3], co
+     return up < 0 ? -deg : deg;
+ }
+ 
++// IDirectSound_SetDistanceFactor: metres in one of the title's units, 1 by default; each voice has its own on top
++float g_distance_factor = 1;
++
++// The library's surround split (XDK 5120, 0x4B24FF): the back pair's share of a voice's power, 0 up to 45 degrees off
++// the front, 1 from 135, half above and below. A voice nearer than half a metre moves to an even share.
++float BackShare(float azimuth, float elevation, float metres) {
++    float around = std::fabs(azimuth) / 90;
++    float level = 1 - std::fabs(elevation) / 90;
++    float share = std::clamp(level * (around - 1) + 0.5f, 0.0f, 1.0f);
++    if (metres < 0.5f) share = 0.5f * (1 + (share - 0.5f) * metres);
++    return share;
++}
++
+ // interaural delay in samples by azimuth in steps of 3 degrees at elevation 0, the far ear's HRTF delay
+ float Itd(float azimuth) {
+     static const uint8_t kDelay[61] = {0,  2,  3,  4,  4,  5,  6,  9,  10, 11, 12, 12, 13, 14, 17, 18,
+@@ -402,10 +419,18 @@ void ShareCentre(Place& at) {
      at.front *= 1 - 0.5f * both * both;
  }
  
@@ -2399,10 +2596,42 @@ index d48cc44..18e3d95 100644
      if (v.max_dist <= v.min_dist) return 1;
      // points spread evenly from min to max distance, 1.0 at min
      float at = (std::min(dist, v.max_dist) - v.min_dist) / (v.max_dist - v.min_dist) * v.curve.size();
-@@ -619,6 +627,38 @@ void MixVoice(Voice& v, float* bins, uint32_t frames) {
+@@ -424,7 +449,8 @@ Place Locate(const Voice& v) {
+     bool relative = v.mode == 1;  // the position is already in listener space
+     float d[3] = {v.p[0], v.p[1], v.p[2]};
+     for (int i = 0; i < 3 && !relative; i++) d[i] -= g_listener[i];
+-    at.att = Attenuation(v, std::sqrt(Dot(d, d)));
++    float dist = std::sqrt(Dot(d, d));
++    at.att = Attenuation(v, dist);
+     float right[3] = {g_top[1] * g_front[2] - g_top[2] * g_front[1], g_top[2] * g_front[0] - g_top[0] * g_front[2],
+                       g_top[0] * g_front[1] - g_top[1] * g_front[0]};
+     const float* front = relative ? kAhead : g_front;
+@@ -432,6 +458,11 @@ Place Locate(const Voice& v) {
+     const float* top = relative ? kUp : g_top;
+     at.azimuth = Azimuth(d, front, side);
+     at.elevation = Elevation(d, front, side, top);
++    if (g_surround) {
++        float share = BackShare(at.azimuth, at.elevation, dist * v.distance_factor * g_distance_factor);
++        at.front = std::sqrt(1 - share);
++        at.back = std::sqrt(share);
++    }
+     at.centre = at.front;
+     if (v.nbins >= 5 && v.bin[4] == kCentre) ShareCentre(at);
+     return at;
+@@ -441,7 +472,7 @@ float BinScale(const Place& at, uint32_t b) {
+     if (!at.on) return 1;
+     if (b == kCentre) return at.att * at.centre;
+     if (b == kCrosstalkFrontLeft || b == kCrosstalkFrontRight) return at.att * at.front;
+-    if (b == kCrosstalkBackLeft || b == kCrosstalkBackRight) return 0;
++    if (b == kCrosstalkBackLeft || b == kCrosstalkBackRight) return at.att * at.back;
+     return at.att;
+ }
+ 
+@@ -619,17 +650,55 @@ void MixVoice(Voice& v, float* bins, uint32_t frames) {
      v.itd = itd;
  }
  
+-void Render(float* out, uint32_t frames) {
 +int64_t NowMs();
 +
 +// XBE_TRACE_DSOUND: every 2 s the voices that play, with their levels, place and loudest bin gain
@@ -2435,22 +2664,32 @@ index d48cc44..18e3d95 100644
 +         g_listener[2]);
 +}
 +
- void Render(float* out, uint32_t frames) {
++void Render(float* out, uint32_t frames, uint32_t channels) {
      static std::vector<float> bins;  // the output thread alone renders
      bins.assign(size_t(frames) * kBins, 0.0f);
-@@ -628,6 +668,7 @@ void Render(float* out, uint32_t frames) {
+     std::lock_guard<std::recursive_mutex> lock(g_lock);
++    g_surround = channels == audio::kSurround;
+     for (auto& [obj, v] : g_voices) {
+         if (v.paused || v.sync || (!v.stream && !v.playing)) continue;
          MixVoice(v, bins.data(), frames);
      }
      if (dsp::Loaded()) dsp::Run(bins.data(), frames);
 +    TraceVoices();
      for (uint32_t i = 0; i < frames; i++) {
          const float* b = &bins[size_t(i) * kBins];
++        if (g_surround) {  // the speaker bins are the output's channels in order
++            for (uint32_t c = 0; c < channels; c++) out[size_t(i) * channels + c] = std::clamp(b[c], -1.0f, 1.0f);
++            continue;
++        }
          out[i * 2] = std::clamp(b[kFrontLeft] + kFold * (b[kCentre] + b[kBackLeft]), -1.0f, 1.0f);
-@@ -824,7 +865,14 @@ HLE_STDCALL(IDirectSound_SetMixBinHeadroom, 3) {
+         out[i * 2 + 1] = std::clamp(b[kFrontRight] + kFold * (b[kCentre] + b[kBackRight]), -1.0f, 1.0f);
+     }
+@@ -824,8 +893,20 @@ HLE_STDCALL(IDirectSound_SetMixBinHeadroom, 3) {
  }
  HLE_STDCALL(IDirectSound_CommitDeferredSettings, 1) { return 0; }
  HLE_STDCALL(IDirectSound_SetDopplerFactor, 3) { return 0; }
 -HLE_STDCALL(IDirectSound_SetRolloffFactor, 3) { return 0; }
+-HLE_STDCALL(IDirectSound_SetDistanceFactor, 3) { return 0; }
 +// (this, factor, apply)
 +HLE_STDCALL(IDirectSound_SetRolloffFactor, 3) {
 +    std::lock_guard<std::recursive_mutex> lock(g_lock);
@@ -2459,9 +2698,30 @@ index d48cc44..18e3d95 100644
 +    g_rolloff = std::max(f, 0.0f);
 +    return 0;
 +}
- HLE_STDCALL(IDirectSound_SetDistanceFactor, 3) { return 0; }
++// (this, factor, apply)
++HLE_STDCALL(IDirectSound_SetDistanceFactor, 3) {
++    std::lock_guard<std::recursive_mutex> lock(g_lock);
++    g_distance_factor = ArgF(a, 1);
++    return 0;
++}
  HLE_STDCALL(IDirectSound_SetVelocity, 5) { return 0; }
  // (this, DSI3DL2LISTENER, apply): room, room HF, reflections and reverb are integers
+ HLE_STDCALL(IDirectSound_SetI3DL2Listener, 3) {
+@@ -1084,12 +1165,13 @@ BUFFER(SetPosition, 5) {
+ }
+ BUFFER(SetVelocity, 5) { return 0; }
+ BUFFER(SetI3DL2Source, 3) { return 0; }
+-// (this, DS3DBUFFER, apply): position at +4, distances at +0x34 and +0x38, mode at +0x3C
++// (this, DS3DBUFFER, apply): position at +4, distances at +0x34 and +0x38, mode at +0x3C, distance factor at +0x40
+ BUFFER(SetAllParameters, 3) {
+     for (int i = 0; i < 3; i++) v.p[i] = F32(R32(a[1] + 4 + i * 4));
+     v.min_dist = F32(R32(a[1] + 0x34));
+     v.max_dist = F32(R32(a[1] + 0x38));
+     v.mode = R32(a[1] + 0x3C);
++    v.distance_factor = F32(R32(a[1] + 0x40));
+     return 0;
+ }
+ // (this, points, count, apply)
 diff --git a/xdk/5120/layout.toml b/xdk/5120/layout.toml
 new file mode 100644
 index 0000000..a3ac3d8
