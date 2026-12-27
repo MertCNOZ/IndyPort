@@ -1,0 +1,24 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Indiana Jones and the Emperor's Tomb",
+  "wikidata": "Q1661316",
+  "system": "Xbox",
+  "type": "recomp",
+  "project": "IndyPort",
+  "status": "playable",
+  "targets": ["Windows"],
+  "toolchain": "XboxXBERecomp",
+  "approach": "Static recompilation of the Xbox code, compiled on the player's PC at the first start, with a Direct3D 12 renderer",
+  "original": [
+    {
+      "region": "USA",
+      "files": [{ "name": "default.xbe", "sha1": "c7a844a47a709312b4d73f838c36c39549800ce9" }]
+    },
+    {
+      "region": "Europe",
+      "files": [{ "name": "default.xbe", "sha1": "4e93d98cf3a67b4865c61dcaf3833912a698ab5e" }]
+    }
+  ],
+  "maintainers": [{ "name": "MertCNOZ", "link": "https://github.com/MertCNOZ" }],
+  "notes": "Runs from a disc image or the extracted files of either release. Comes with a launcher for choosing the game and its settings; the game can also be started from the command line."
+}
